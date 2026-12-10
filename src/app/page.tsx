@@ -1,19 +1,28 @@
-import Link from "next/link";
+import { AboutSection } from "@/components/about-section";
+import { Hero } from "@/components/hero";
+import { ProjectCard } from "@/components/project-card";
+import { Section } from "@/components/section";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/projects";
 
-// 공통 기반 단계의 임시 홈. 디자인 시안 브랜치에서 실제 화면으로 교체한다
+// 홈: 히어로 → 대표 프로젝트(PickOn → WithArt → LeeSNS) → 소개·기술. 연락은 공통 하단(SiteFooter)이 맡는다
 export default function Home() {
+  const projects = getProjects();
+
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-24">
-      <h1 className="text-2xl font-bold">{profile.headline.join(" ")}</h1>
-      <ul className="mt-8 list-disc pl-5">
-        {getProjects().map((project) => (
-          <li key={project.slug}>
-            <Link href={`/projects/${project.slug}`}>{project.title}</Link> · {project.oneLiner}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <>
+      <Hero profile={profile} />
+      <Section id="projects" title="대표 프로젝트">
+        {/* 세 카드 모두 같은 방향(색 면 왼쪽)이다. 좌우를 번갈아 바꾸지 않는다 */}
+        <ul role="list" className="grid gap-6 lg:gap-8">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <AboutSection profile={profile} />
+    </>
   );
 }
