@@ -12,7 +12,8 @@
 | `DESIGN.md`(토큰·레이아웃·강조 규칙·컴포넌트·검증 기준) | 완료(초안 확정본) |
 | 단풍 마크 SVG 초안 | 완료 (`design/maple-mark.svg`) |
 | 레포 세팅(Next.js 16.5 · React 19 · TS · Tailwind v4 · pnpm) | 완료, 담당: 클로드 (`기본-제작`) |
-| 공통 기반: 콘텐츠 데이터·타입·캡처 이미지 | **다음 단계**, 담당: 클로드 (`기본-제작`) |
+| 공통 기반: 콘텐츠 데이터·타입·상세 라우팅 | 완료, 담당: 클로드 (아래 1-2절) |
+| 공통 기반: WithArt·LeeSNS 캡처 | **대기**, 로그인 후 화면이라 은총님 확인 필요 (8절) |
 | 시안 제작: 홈 + PickOn 상세 | 대기, GPT와 클로드가 각자 브랜치에서 |
 | 시안 비교 후 하나 선택 | 대기, 은총님 |
 | 선택한 시안으로 나머지 완성 → 검수 → Vercel 배포 | 대기 |
@@ -25,6 +26,23 @@
 2. **시안 제작:** 기본 브랜치에서 시안 브랜치를 두 개(GPT용, 클로드용) 만든다. 두 쪽에 같은 지시문을 주고 `DESIGN.md`를 따르게 한다. 공통 데이터(`src/data/**`)는 시안 브랜치에서 고치지 않는다. 범위는 홈 + PickOn 상세로 한정한다.
 3. **비교:** 두 결과를 1440px·390px에서 같은 조건으로 캡처해 나란히 비교한다. 섞고 싶은 부분은 이때 적어 둔다.
 4. **완성:** 고른 시안 브랜치에서 WithArt·LeeSNS 상세와 나머지를 마저 만든 뒤 검수와 배포로 넘어간다.
+
+## 1-2. 공통 기반에 들어 있는 것 (시안 제작자가 먼저 볼 것)
+
+| 파일 | 내용 |
+|---|---|
+| `src/data/types.ts` | `Project`, `SiteProfile`, `Evidence`, `ScreenImage`, `ArchitectureBlock`, `ProjectCase` 등 타입. 필드 설명은 JSDoc에 있다 |
+| `src/data/profile.ts` | 이름, 직무, h1, 리드(초안), 학력·자격증, AI 활용 문구, 기술 묶음, 이메일, 공통 링크 |
+| `src/data/projects.ts` | PickOn · WithArt · LeeSNS 콘텐츠. 배열 순서가 홈 노출 순서 |
+| `src/lib/projects.ts` | `getProjects`, `getProject`, `getProjectSlugs`, `getNextProject` |
+| `src/app/projects/[slug]/page.tsx` | 상세 3개 정적 생성(`generateStaticParams`), 없는 주소는 404(`dynamicParams = false`), 페이지별 메타데이터 |
+| `src/app/page.tsx`, `src/app/not-found.tsx` | 임시 화면. 시안 브랜치에서 교체한다 |
+| `public/images/projects/pickon/` | 8강 투표 화면 캡처 1440×900(데스크톱), 780×1688(390px, 2배율). 후보 사진은 CC 라이선스 이미지이고 출처 표기가 화면에 들어 있다 |
+
+- 콘텐츠의 기준은 가독성개선본 PDF다. PDF에 없는 설명은 만들지 않았다. 그래서 WithArt 핵심 기능은 제목만 있다.
+- 형광펜 위치는 데이터의 `cardEvidence.highlight`(홈 카드), `heroEvidence.highlight`(상세 상단) 두 곳뿐이다.
+- `cacheComponents`는 껐다. 켜 두면 없는 상세 주소도 200으로 응답한다.
+- 캡처는 Playwright + 로컬 Chrome으로 찍었다. PickOn은 "최애 음식 이상형 월드컵"을 혼자 하기 8강으로 시작한 화면이다. 이 과정에서 운영 서비스에 혼자 하기 방 2개(`1609e`, `c182e`)가 만들어졌다. 첫 화면 캡처는 실존 인물·애니메이션 이미지가 보여서 쓰지 않았다.
 
 ## 2. 확정된 결정
 
@@ -72,7 +90,8 @@
 ## 6. 다음 할 일
 
 1. ~~Next.js App Router·TS·Tailwind v4 세팅~~ (12/11 완료)
-2. **클로드(`기본-제작`):** `Project`·`SiteProfile` 타입과 `src/data/**` 콘텐츠를 만든다. 아래 라이브 서비스에서 1440px·390px 캡처를 새로 찍어 `public/images/**`에 넣는다. PPT 안의 압축 이미지는 쓰지 않는다.
+2. ~~`Project`·`SiteProfile` 타입, `src/data/**` 콘텐츠, 상세 라우팅, PickOn 캡처~~ (12/11 완료)
+   - 남은 것: WithArt·LeeSNS 캡처(1440px·390px). PPT 안의 압축 이미지는 쓰지 않는다.
 3. **시안 브랜치 두 개 생성 → GPT·클로드에게 같은 지시문 전달** (1-1절)
 4. **비교와 선택 → 나머지 완성 → `DESIGN.md` 12절 체크리스트 → 검수 → Vercel Preview → 운영 배포**
 
@@ -101,7 +120,9 @@
 | 사이트에 걸 PDF 파일(가독성개선본 그대로인지) | 은총님 |
 | LeeSNS 배포 후 401 해결 사례를 상세에 넣을지 | 은총님 |
 | 단풍 마크 색(`#C2553B`)과 모양 | 은총님 |
-| WithArt 새 백엔드 연동 최신 상태 | 게시 직전 확인 |
+| WithArt 새 백엔드 연동 최신 상태(2026-12-11 기준 PR #9 열림) | 게시 직전 확인 |
+| WithArt가 개인 프로젝트인지 팀 프로젝트인지(카드 분류 라벨). 지금은 `category`를 비워 뒀다 | 은총님 |
+| WithArt·LeeSNS 캡처 방법. 첫 화면이 WithArt는 로그인, LeeSNS는 테스트 글이라 대표 화면이 안 된다. 은총님이 직접 찍을지, 시연 계정을 줄지 | 은총님 |
 
 ## 9. 원본 자료
 
