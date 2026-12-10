@@ -1,3 +1,108 @@
 @import "tailwindcss";
 
-/* 디자인 토큰은 DESIGN.md 2.2절 기준으로 화면 구현 단계에서 채운다. */
+@theme {
+  --color-bg: #FFFAF5;
+  --color-surface: #FFFDFB;
+  --color-surface-muted: #F6EEE7;
+  --color-line: #EADFD5;
+  --color-line-strong: #D8C8BB;
+  --color-text: #2B2420;
+  --color-muted: #6B5F57;
+  --color-accent: #0F6E6E;
+  --color-accent-strong: #0B5757;
+  --color-highlight: #FFD9B8;
+  --color-tint-pickon: #FBE3D6;
+  --color-tint-withart: #F7EBC8;
+  --color-tint-leesns: #DDE9DC;
+  --color-maple: #C2553B;
+
+  --radius-card: 20px;
+  --radius-panel: 12px;
+  --radius-button: 12px;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard), "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Highlight: 글자 아래 40%에만 살구 띠 */
+.hl {
+  font-weight: 700;
+  background: linear-gradient(to top, var(--color-highlight) 40%, transparent 40%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+
+/* 스크린 캡처 전용 그림자 (DESIGN.md 2.4절) */
+.capture-shadow {
+  box-shadow: 0 8px 24px rgb(43 36 32 / 0.08);
+}
+
+/* 키보드 본문 건너뛰기 링크 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-line-strong);
+  background-color: var(--color-surface);
+  padding: 0 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgb(43 36 32 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

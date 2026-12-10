@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#C2553B">
+  <g transform="translate(16 17)">
+    <path d="M0 0C5.2-4.9 4.2-10.5 0-14C-4.2-10.5-5.2-4.9 0 0Z" />
+    <path transform="rotate(62)" d="M0 0C4.6-4 3.7-8.6 0-11.5C-3.7-8.6-4.6-4 0 0Z" />
+    <path transform="rotate(-62)" d="M0 0C4.6-4 3.7-8.6 0-11.5C-3.7-8.6-4.6-4 0 0Z" />
+    <path transform="rotate(118)" d="M0 0C3.6-2.8 2.9-6 0-8C-2.9-6-3.6-2.8 0 0Z" />
+    <path transform="rotate(-118)" d="M0 0C3.6-2.8 2.9-6 0-8C-2.9-6-3.6-2.8 0 0Z" />
+    <circle r="2.8" />
+    <path
+      d="M0 1.5C0.4 5 1 8.5 1.8 11.5"
+      fill="none"
+      stroke="#C2553B"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>
