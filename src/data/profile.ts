@@ -15,6 +15,14 @@ export const profile: SiteProfile = {
   leadIsDraft: true,
   education: "상명대학교",
   certifications: ["정보처리기사"],
+  patents: [
+    {
+      title: "유휴 벽면 공간 전시 매칭 및 임대 중개 시스템 및 그 방법",
+      number: "제10-2025-0146968호",
+      status: "출원",
+      project: "withart",
+    },
+  ],
   aiUsage: "PickOn과 기존 WithArt 화면 제작, LeeSNS의 후속 화면 개선에 AI를 활용했습니다.",
   skills: [
     { group: "프론트엔드", items: ["Next.js", "Recharts"] },
