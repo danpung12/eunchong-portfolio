@@ -363,39 +363,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 2. 대표 프로젝트: 한재성 사이트의 교차 밴드·2열 심플함 + 김태성 사이트의 형광펜 강조 */}
-        <section
-          id="projects"
-          aria-labelledby="projects-heading"
-          className="scroll-mt-16 border-t border-[#EAE3D8] bg-[#F4EFE8] py-14 sm:py-16"
-        >
-          <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-6">
-            <header className="max-w-[60ch]">
-              <h2
-                id="projects-heading"
-                className="text-[28px] leading-[1.25] font-bold tracking-[-0.025em] text-[#2458D3] sm:text-[32px]"
-              >
-                대표 프로젝트
-              </h2>
-              <p className="mt-2.5 break-keep text-[15px] leading-[1.6] text-[#5A5753]">
-                직접 설계·개발하고 배포한 3개 프로젝트의 역할, 핵심 근거와 기술 구성을 정리했습니다.
-              </p>
-              <div className="mt-4 h-[2px] w-10 bg-[#1F2024]" aria-hidden="true" />
-            </header>
-
-            <div className="mt-8 divide-y divide-[#E4DCD1]">
-              {projects.map((project, index) => (
-                <ProjectShowcaseRow key={project.slug} project={project} index={index} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. 학력 · 자격 · 특허: 이도희 사이트의 따뜻하고 열린 2×2 타이포 그리드 */}
+        {/* 2. 학력 · 자격 · 특허: 이도희 사이트의 따뜻하고 열린 2×2 타이포 그리드 */}
         <section
           id="education"
           aria-labelledby="education-heading"
-          className="scroll-mt-16 border-t border-[#EAE3D8] bg-[#FCFAF7] py-14 sm:py-16"
+          className="scroll-mt-16 border-t border-[#EAE3D8] bg-[#F4EFE8] py-14 sm:py-16"
         >
           <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-6">
             <header className="flex items-center gap-3">
@@ -479,6 +451,34 @@ export default function Home() {
                   {profile.aiUsage}
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. 대표 프로젝트: 한재성 사이트의 교차 밴드·2열 심플함 + 김태성 사이트의 형광펜 강조 */}
+        <section
+          id="projects"
+          aria-labelledby="projects-heading"
+          className="scroll-mt-16 border-t border-[#EAE3D8] bg-[#FCFAF7] py-14 sm:py-16"
+        >
+          <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-6">
+            <header className="max-w-[60ch]">
+              <h2
+                id="projects-heading"
+                className="text-[28px] leading-[1.25] font-bold tracking-[-0.025em] text-[#2458D3] sm:text-[32px]"
+              >
+                대표 프로젝트
+              </h2>
+              <p className="mt-2.5 break-keep text-[15px] leading-[1.6] text-[#5A5753]">
+                직접 설계·개발하고 배포한 3개 프로젝트의 역할, 핵심 근거와 기술 구성을 정리했습니다.
+              </p>
+              <div className="mt-4 h-[2px] w-10 bg-[#1F2024]" aria-hidden="true" />
+            </header>
+
+            <div className="mt-8 divide-y divide-[#E4DCD1]">
+              {projects.map((project, index) => (
+                <ProjectShowcaseRow key={project.slug} project={project} index={index} />
+              ))}
             </div>
           </div>
         </section>
