@@ -180,6 +180,30 @@ export interface SkillGroup {
 }
 
 /**
+ * 학력
+ *
+ * - school: 학교 이름
+ * - major: 전공
+ * - period: 재학 기간 라벨(예: "2019.03 ~ 2026.02")
+ */
+export interface Education {
+  school: string;
+  major: string;
+  period: string;
+}
+
+/**
+ * 자격증
+ *
+ * - name: 자격증 이름
+ * - acquiredAt: 취득 연월 라벨(예: "2025.12")
+ */
+export interface Certification {
+  name: string;
+  acquiredAt: string;
+}
+
+/**
  * 특허
  *
  * - title: 발명의 명칭
@@ -216,8 +240,8 @@ export interface SiteProfile {
   headline: string[];
   lead: string[];
   leadIsDraft: boolean;
-  education: string;
-  certifications: string[];
+  education: Education[];
+  certifications: Certification[];
   patents: Patent[];
   aiUsage: string;
   skills: SkillGroup[];
