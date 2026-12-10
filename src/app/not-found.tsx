@@ -1,13 +1,23 @@
 import Link from "next/link";
+import { buttonPrimary, buttonSecondary } from "@/components/styles";
 
-// 없는 주소 안내. 디자인 시안 브랜치에서 DESIGN.md 8절 기준으로 다듬는다
+// 없는 주소 안내(DESIGN.md 8절): "찾는 프로젝트가 없어요" 문구와 홈·대표 프로젝트로 가는 링크
 export default function NotFound() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-24">
-      <h1 className="text-2xl font-bold">찾는 프로젝트가 없어요</h1>
-      <p className="mt-4">
-        <Link href="/">홈으로</Link>
-      </p>
-    </main>
+    <section aria-labelledby="not-found-title" className="site-container py-20 lg:py-32">
+      <p className="text-label text-muted">404 · 없는 주소</p>
+      <h1 id="not-found-title" className="mt-3 text-title">
+        찾는 프로젝트가 없어요
+      </h1>
+      <p className="mt-4 max-w-lead text-lead text-muted">주소를 다시 확인하거나 아래 링크로 이동해 주세요.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className={buttonPrimary}>
+          홈으로
+        </Link>
+        <Link href="/#projects" className={buttonSecondary}>
+          대표 프로젝트 보기
+        </Link>
+      </div>
+    </section>
   );
 }
