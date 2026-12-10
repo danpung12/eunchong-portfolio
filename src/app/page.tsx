@@ -1,19 +1,21 @@
-import Link from "next/link";
-import { profile } from "@/data/profile";
+import { Contact } from "@/components/contact";
+import { Credentials } from "@/components/credentials";
+import { ProfileHero } from "@/components/profile-hero";
+import { ProjectsSection } from "@/components/projects-section";
+import { SiteHeader } from "@/components/site-header";
 import { getProjects } from "@/lib/projects";
 
-// 공통 기반 단계의 임시 홈. 디자인 시안 브랜치에서 실제 화면으로 교체한다
+// 홈 한 장: 상단 프로필 → 프로젝트 3개 → 학력 및 자격(특허 포함) → 연락
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-24">
-      <h1 className="text-2xl font-bold">{profile.headline.join(" ")}</h1>
-      <ul className="mt-8 list-disc pl-5">
-        {getProjects().map((project) => (
-          <li key={project.slug}>
-            <Link href={`/projects/${project.slug}`}>{project.title}</Link> · {project.oneLiner}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main" className="flex-1">
+        <ProfileHero />
+        <ProjectsSection projects={getProjects()} />
+        <Credentials />
+        <Contact />
+      </main>
+    </>
   );
 }

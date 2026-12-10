@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+// Wanted Sans 가변 글꼴의 유니코드 범위 분할본(92개). 화면에 나온 글자가 든 조각만 내려받는다
+import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
