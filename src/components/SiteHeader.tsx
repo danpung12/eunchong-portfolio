@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { HeaderBrandMark } from "./MascotIllustrations";
 
+// 상세 페이지에서도 홈의 각 구역으로 이동할 수 있도록 경로를 포함한다
 const navItems = [
-  { href: "#projects", label: "프로젝트" },
-  { href: "#education", label: "학력·자격" },
-  { href: "#skills", label: "기술" },
-  { href: "#contact", label: "연락" },
+  { href: "/#education", label: "학력·자격" },
+  { href: "/#projects", label: "프로젝트" },
+  { href: "/#skills", label: "기술" },
+  { href: "/#contact", label: "연락" },
 ];
 
 // 상단 고정 내비게이션: 한재성 사이트의 정돈된 단일 바와 김태성 사이트의 명료한 대비를 결합한다
@@ -29,13 +30,13 @@ export function SiteHeader({ name }: { name: string }) {
 
         <nav aria-label="주요 섹션 이동" className="flex items-center gap-1 sm:gap-2">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="rounded-lg px-2.5 py-1.5 text-[14px] font-medium text-[#5A5753] transition-colors hover:bg-[#F4EFE8] hover:text-[#1F2024] sm:px-3"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
