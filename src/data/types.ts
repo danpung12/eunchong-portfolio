@@ -180,6 +180,21 @@ export interface SkillGroup {
 }
 
 /**
+ * 특허
+ *
+ * - title: 발명의 명칭
+ * - number: 출원번호
+ * - status: 진행 상태(예: "출원")
+ * - project: 관련 프로젝트
+ */
+export interface Patent {
+  title: string;
+  number: string;
+  status: string;
+  project?: ProjectSlug;
+}
+
+/**
  * 사이트 전체에 쓰는 프로필
  *
  * - name, role, roleDetail: 이름과 직무 라벨
@@ -187,6 +202,7 @@ export interface SkillGroup {
  * - lead: 홈 리드 문장
  * - leadIsDraft: 리드 문장이 아직 확정되지 않았으면 true
  * - education, certifications: 학력과 자격증
+ * - patents: 특허(학력·자격 구역에 함께 보여 준다)
  * - aiUsage: 사이트 전체에서 같은 문구로 쓰는 AI 활용 범위
  * - skills: 분야별 기술 묶음
  * - email: 공개 이메일
@@ -202,6 +218,7 @@ export interface SiteProfile {
   leadIsDraft: boolean;
   education: string;
   certifications: string[];
+  patents: Patent[];
   aiUsage: string;
   skills: SkillGroup[];
   email: string;
