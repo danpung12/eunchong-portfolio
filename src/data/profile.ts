@@ -13,8 +13,8 @@ export const profile: SiteProfile = {
     "문제는 측정해서 원인을 좁히고, 결과는 측정 범위와 함께 남깁니다.",
   ],
   leadIsDraft: true,
-  education: "상명대학교",
-  certifications: ["정보처리기사"],
+  education: [{ school: "상명대학교", major: "컴퓨터과학과", period: "2019.03 ~ 2026.02" }],
+  certifications: [{ name: "정보처리기사", acquiredAt: "2025.12" }],
   patents: [
     {
       title: "유휴 벽면 공간 전시 매칭 및 임대 중개 시스템 및 그 방법",
