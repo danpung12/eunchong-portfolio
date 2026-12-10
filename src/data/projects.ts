@@ -153,8 +153,7 @@ const withart: Project = {
   slug: "withart",
   title: "WithArt",
   oneLiner: "전시 작가와 공간 운영자를 연결하는 예약 서비스",
-  // 개인·팀 여부가 원본에 없어 확정 전까지 비워 둔다
-  category: undefined,
+  category: "개인 프로젝트",
   period: "2025.09 ~ 진행 중",
   directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~)",
   stack: ["NestJS", "Prisma", "PostgreSQL", "Toss Payments"],
@@ -184,9 +183,32 @@ const withart: Project = {
     { type: "github", label: "GitHub", url: "https://github.com/danpung12/wallspace-server" },
     { type: "blog", label: "Tistory 원문", url: "https://eunchong-ing.tistory.com/18" },
   ],
-  // 대표 화면은 로그인 후 화면이라 캡처 방법이 정해지면 채운다
-  cover: undefined,
-  screens: [],
+  // 임시 캡처(첫 화면인 로그인 페이지). 로그인 후 대표 화면으로 교체한다
+  cover: {
+    src: "/images/projects/withart/login-desktop.png",
+    alt: "WithArt 로그인 화면. 이메일 로그인과 네이버·카카오·구글 간편 로그인",
+    width: 1440,
+    height: 900,
+    viewport: "desktop",
+  },
+  screens: [
+    {
+      src: "/images/projects/withart/login-desktop.png",
+      alt: "WithArt 로그인 화면. 이메일 로그인과 네이버·카카오·구글 간편 로그인",
+      width: 1440,
+      height: 900,
+      viewport: "desktop",
+      caption: "웹 서비스 로그인 화면",
+    },
+    {
+      src: "/images/projects/withart/login-mobile.png",
+      alt: "WithArt 모바일 로그인 화면",
+      width: 780,
+      height: 1688,
+      viewport: "mobile",
+      caption: "모바일(390px) 로그인 화면",
+    },
+  ],
   architecture: [
     {
       kind: "table",
@@ -323,9 +345,32 @@ const leesns: Project = {
       note: "첫 접속 시 서버가 깨어나는 데 시간이 걸릴 수 있어요",
     },
   ],
-  // 피드·분석 화면 캡처는 시연 데이터 준비 후 채운다. 분석 화면에는 "시연 화면 · 예시 수치" 캡션을 단다
-  cover: undefined,
-  screens: [],
+  // 임시 캡처(비로그인 피드). 시연 데이터를 준비한 피드·분석 화면으로 교체하고, 분석 화면에는 "시연 화면 · 예시 수치" 캡션을 단다
+  cover: {
+    src: "/images/projects/leesns/feed-desktop.png",
+    alt: "LeeSNS 피드 화면. 게시글 작성 입력, 전체·팔로잉 탭, 이미지 게시글",
+    width: 1440,
+    height: 900,
+    viewport: "desktop",
+  },
+  screens: [
+    {
+      src: "/images/projects/leesns/feed-desktop.png",
+      alt: "LeeSNS 피드 화면. 게시글 작성 입력, 전체·팔로잉 탭, 이미지 게시글",
+      width: 1440,
+      height: 900,
+      viewport: "desktop",
+      caption: "로그인 전 피드 화면",
+    },
+    {
+      src: "/images/projects/leesns/feed-mobile.png",
+      alt: "LeeSNS 모바일 피드 화면",
+      width: 780,
+      height: 1688,
+      viewport: "mobile",
+      caption: "모바일(390px) 피드 화면",
+    },
+  ],
   architecture: [
     {
       kind: "table",
