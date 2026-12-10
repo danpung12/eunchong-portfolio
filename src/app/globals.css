@@ -1,3 +1,51 @@
 @import "tailwindcss";
 
-/* 디자인 토큰은 DESIGN.md 2.2절 기준으로 화면 구현 단계에서 채운다. */
+@theme inline {
+  --color-paper: #fcfaf7;
+  --color-linen: #f4efe8;
+  --color-ink: #1f2024;
+  --color-slate-warm: #5a5753;
+  --color-cobalt: #2458d3;
+  --color-cobalt-soft: #ebf2ff;
+  --color-apricot: #f3bfa0;
+  --color-honey: #fce2ae;
+  --color-line: #e6dfd5;
+  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fcfaf7;
+    color: #1f2024;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background-color: #fcfaf7;
+    color: #1f2024;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2458d3;
+    outline-offset: 2px;
+  }
+}
+
+/* 태성 스타일의 하단 42% 형광펜 강조에 도희의 따뜻한 살구빛을 더한 텍스트 마커 */
+.mark-highlight {
+  background-color: transparent;
+  background-image: linear-gradient(to top, #fce2ae 42%, transparent 42%);
+  color: #1f2024;
+  font-weight: 700;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
