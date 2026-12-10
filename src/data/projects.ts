@@ -12,7 +12,7 @@ const pickon: Project = {
   directScope: "백엔드 설계·개발·배포",
   stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry"],
   cardEvidence: {
-    lead: "최대 관측 방 복구 시간",
+    lead: "최대 관측 방 복구 시간 ",
     highlight: "1,620 → 836ms",
     caveat: "약 48% 감소 · 운영 환경 변경 후 8회 관측, 부하 테스트 아님",
   },
