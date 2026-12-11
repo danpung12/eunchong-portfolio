@@ -12,6 +12,8 @@ interface DetailSectionProps {
    * quiet: 각주처럼 작게 보여 주는 구역. 제목이 작고, 위 구역과는 가는 선으로만 나눈다
    */
   variant?: "default" | "follow" | "quiet";
+  /** 넓은 화면에서만 제목 아래에 붙여 보여 줄 내용(예: 구역 안 목차) */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
@@ -28,6 +30,7 @@ export function DetailSection({
   description,
   tone = "paper",
   variant = "default",
+  aside,
   children,
 }: DetailSectionProps) {
   const headingId = `${id}-heading`;
@@ -61,6 +64,7 @@ export function DetailSection({
                 {description}
               </p>
             )}
+            {aside && <div className="mt-8 hidden lg:block">{aside}</div>}
           </header>
           <div className={`min-w-0 ${isQuiet ? "mt-6" : "mt-9"} lg:mt-0`}>{children}</div>
         </div>
