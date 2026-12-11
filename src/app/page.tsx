@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { EducationMascotIcon, ProfileMascotIllustration } from "@/components/MascotIllustrations";
+import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/data/profile";
-import type { ExternalLink, Project } from "@/data/types";
 import { getProjects } from "@/lib/projects";
 
 // 외부 링크용 미니 아이콘
@@ -39,140 +38,6 @@ function LeadLineWithHighlight({ line, phrase }: { line: string; phrase: string 
       <mark className="mark-highlight">{phrase}</mark>
       {after}
     </>
-  );
-}
-
-// 한재성 사이트의 좌우 교차 심플함과 김태성 사이트의 형광펜·타이포를 결합한 프로젝트 행
-function ProjectShowcaseRow({ project, index }: { project: Project; index: number }) {
-  const isReversed = index % 2 === 1;
-  const linkNotes = project.links.filter((link): link is ExternalLink & { note: string } => Boolean(link.note));
-
-  return (
-    <article
-      id={`project-${project.slug}`}
-      className="grid grid-cols-1 items-center gap-7 py-10 first:pt-3 last:pb-0 lg:grid-cols-12 lg:gap-11"
-    >
-      {/* 서비스 캡처 영역 */}
-      <div className={isReversed ? "lg:order-2 lg:col-span-6" : "lg:col-span-6"}>
-        <Link
-          href={`/projects/${project.slug}`}
-          className="group block overflow-hidden rounded-[20px] border border-[#E4DCD1] bg-white p-2.5 shadow-[0_2px_14px_rgba(31,32,36,0.04)] transition-colors hover:border-[#CFC5B7]"
-          aria-label={`${project.title} 상세 페이지 보기`}
-        >
-          <div className="overflow-hidden rounded-[12px] border border-[#EFE9E0] bg-[#FAF8F5]">
-            {project.cover ? (
-              <Image
-                src={project.cover.src}
-                alt={project.cover.alt}
-                width={project.cover.width}
-                height={project.cover.height}
-                sizes="(max-width: 1024px) 100vw, 520px"
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
-              />
-            ) : (
-              <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#F4EFE8] text-2xl font-bold text-[#1F2024]">
-                {project.title}
-              </div>
-            )}
-          </div>
-        </Link>
-      </div>
-
-      {/* 프로젝트 핵심 내용 영역 */}
-      <div className={isReversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"}>
-        <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#5A5753]">
-          {project.category && (
-            <span className="rounded-md bg-white px-2.5 py-0.5 text-[#3D3A37] ring-1 ring-[#E5DDD2]">
-              {project.category}
-            </span>
-          )}
-          <span className="tabular-nums">{project.period}</span>
-        </div>
-
-        <h3 className="mt-3 text-[26px] leading-[1.25] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[28px]">
-          <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-[#2458D3]">
-            {project.title}
-          </Link>
-        </h3>
-
-        <p className="mt-2 break-keep text-[16px] leading-[1.6] text-[#353330]">{project.oneLiner}</p>
-
-        <dl className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-[14px] leading-[1.55]">
-          <dt className="font-semibold text-[#1F2024]">직접 담당</dt>
-          <dd className="break-keep text-[#5A5753]">{project.directScope}</dd>
-        </dl>
-
-        {/* 대표 근거 + 측정 범위(caveat) — 수치와 근거는 반드시 측정 범위와 함께 표기한다 */}
-        <div className="mt-4 rounded-[12px] border border-[#E6DFD5] border-l-[3px] border-l-[#2458D3] bg-[#FCFAF7] px-4 py-3">
-          <p className="break-keep text-[15px] leading-[1.58] text-[#1F2024] tabular-nums">
-            {project.cardEvidence.lead}
-            <mark className="mark-highlight">{project.cardEvidence.highlight}</mark>
-            {project.cardEvidence.tail ?? ""}
-          </p>
-          <p className="mt-1 break-keep text-[13px] leading-[1.5] text-[#5A5753] tabular-nums">
-            {project.cardEvidence.caveat}
-          </p>
-        </div>
-
-        {/* 핵심 기능 3줄 요약 */}
-        <ul className="mt-3.5 space-y-1.5 text-[14px] leading-[1.55] text-[#45423E]">
-          {project.features.map((feature) => (
-            <li key={feature.title} className="flex items-start gap-2">
-              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2458D3]/70" aria-hidden="true" />
-              <span className="break-keep">
-                <strong className="font-semibold text-[#1F2024]">{feature.title}</strong>
-                {feature.body ? `: ${feature.body}` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        {/* 기술 스택 태그 */}
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.title} 사용 기술`}>
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-[#E2DAD0] bg-white px-2.5 py-0.5 text-[12.5px] font-medium text-[#4D4A46]"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        {/* 외부 링크 및 상세 링크 */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="font-semibold text-[#2458D3] underline-offset-4 hover:underline"
-          >
-            상세 보기
-          </Link>
-          {project.links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 font-medium text-[#45423E] underline-offset-4 transition-colors hover:text-[#1F2024] hover:underline"
-            >
-              <span>{link.label}</span>
-              <ExternalArrowIcon className="h-3.5 w-3.5 opacity-70" />
-            </a>
-          ))}
-        </div>
-
-        {linkNotes.length > 0 && (
-          <div className="mt-2 space-y-1">
-            {linkNotes.map((link) => (
-              <p key={link.url} className="break-keep text-[12.5px] leading-[1.5] text-[#6B6762]">
-                {link.label} 안내: {link.note}
-              </p>
-            ))}
-          </div>
-        )}
-      </div>
-    </article>
   );
 }
 
@@ -455,7 +320,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. 대표 프로젝트: 한재성 사이트의 교차 밴드·2열 심플함 + 김태성 사이트의 형광펜 강조 */}
+        {/* 3. 대표 프로젝트: 김태성 사이트의 대표 가로 카드 + 2열 카드(색 패널 위 브라우저 틀 캡처) */}
         <section
           id="projects"
           aria-labelledby="projects-heading"
@@ -470,16 +335,12 @@ export default function Home() {
                 대표 프로젝트
               </h2>
               <p className="mt-2.5 break-keep text-[15px] leading-[1.6] text-[#5A5753]">
-                직접 설계·개발하고 배포한 3개 프로젝트의 역할, 핵심 근거와 기술 구성을 정리했습니다.
+                직접 설계·개발하고 배포한 {projects.length}개 프로젝트의 담당 범위와 핵심 근거, 사용 기술을 정리했습니다.
               </p>
               <div className="mt-4 h-[2px] w-10 bg-[#1F2024]" aria-hidden="true" />
             </header>
 
-            <div className="mt-8 divide-y divide-[#E4DCD1]">
-              {projects.map((project, index) => (
-                <ProjectShowcaseRow key={project.slug} project={project} index={index} />
-              ))}
-            </div>
+            <ProjectShowcase projects={projects} />
           </div>
         </section>
 
