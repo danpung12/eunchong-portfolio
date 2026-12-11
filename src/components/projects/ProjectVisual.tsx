@@ -42,6 +42,7 @@ export function ProjectVisual({ project, sizes, className = "", floatingOnDeskto
             width={project.cover.width}
             height={project.cover.height}
             sizes={sizes}
+            quality={90}
             className="block aspect-[16/10] h-auto w-full object-cover object-top"
           />
         ) : (
