@@ -9,7 +9,7 @@ export const profile: SiteProfile = {
   headline: ["기획부터 개발·배포·출시까지,", "화면과 서버를 함께 만듭니다."],
   lead: [
     "Next.js 프론트엔드부터 NestJS 실시간·예약·결제 백엔드까지 풀스택으로 구현합니다.",
-    "프로젝트 3개의 기획·개발·배포 전 과정을 수행해 웹과 Google Play에 출시했고, 성능 개선은 측정 범위와 함께 기록합니다.",
+    "프로젝트 3개의 기획·개발·배포 전 과정을 수행해 웹과 Google Play에 출시하였고, 성능 개선은 측정 범위와 함께 기록합니다.",
   ],
   leadIsDraft: false,
   education: [{ school: "상명대학교", major: "컴퓨터과학과", period: "2019.03 ~ 2026.02" }],
@@ -37,9 +37,8 @@ export const profile: SiteProfile = {
   ],
   email: "aass687521@gmail.com",
   links: [
+    { type: "blog", label: "Blog", url: "https://eunchong-ing.tistory.com/" },
     { type: "github", label: "GitHub", url: "https://github.com/danpung12" },
-    { type: "blog", label: "Tistory", url: "https://eunchong-ing.tistory.com/" },
   ],
-  // 사이트에 걸 PDF 파일은 은총님 확인 전이라 비워 둔다
-  resumePdf: undefined,
+  resumePdf: "/eunchong-portfolio.pdf",
 };
