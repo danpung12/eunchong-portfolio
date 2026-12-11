@@ -24,8 +24,8 @@ export const profile: SiteProfile = {
   ],
   aiUsage: "PickOn과 기존 WithArt 화면 제작, LeeSNS의 후속 화면 개선에 AI를 활용했습니다.",
   skills: [
-    { group: "프론트엔드", items: ["Next.js", "Recharts"] },
-    { group: "상태 관리", items: ["TanStack Query", "Zustand"] },
+    // 상태 관리 도구는 프론트엔드 묶음에 합쳐 풀스택의 프론트 쪽을 한눈에 보이게 한다(PickOn README 기술 표 기준)
+    { group: "프론트엔드", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Recharts"] },
     { group: "백엔드", items: ["NestJS", "Prisma", "NestJS Schedule", "Toss Payments"] },
     { group: "데이터", items: ["PostgreSQL", "Redis", "Cloudflare R2"] },
     {
@@ -33,7 +33,7 @@ export const profile: SiteProfile = {
       items: ["Passport (Local · Kakao · Google · JWT)", "Kakao OAuth 2.0", "Google OAuth 2.0", "HttpOnly 쿠키"],
     },
     { group: "실시간·관측", items: ["Socket.IO", "OpenTelemetry", "Grafana Cloud (Tempo)", "Pino"] },
-    { group: "배포", items: ["Vercel", "Render", "Google Play"] },
+    { group: "배포", items: ["Vercel", "Oracle Cloud", "Render", "Google Play"] },
   ],
   email: "aass687521@gmail.com",
   links: [

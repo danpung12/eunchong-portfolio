@@ -10,7 +10,7 @@ const pickon: Project = {
   category: "개인 프로젝트",
   period: "2026.05 ~ 진행 중",
   directScope: "백엔드 설계·개발·배포",
-  stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry"],
+  stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry", "Oracle Cloud"],
   cardEvidence: {
     lead: "최대 관측 방 복구 시간 ",
     highlight: "1,620 → 836ms",
@@ -65,7 +65,7 @@ const pickon: Project = {
       columns: ["구성 요소", "역할"],
       rows: [
         ["브라우저 (Next.js, Vercel)", "투표와 채팅 화면"],
-        ["NestJS 서버", "HTTP·Socket.IO로 투표와 채팅 이벤트 처리, Pino 구조화 로그"],
+        ["NestJS 서버 (Oracle Cloud)", "HTTP·Socket.IO로 투표와 채팅 이벤트 처리, Pino 구조화 로그"],
         ["PostgreSQL / Prisma", "경기·투표 영속 데이터"],
         ["Redis", "방 진행 상태와 최근 채팅"],
         ["Cloudflare R2", "후보 이미지 저장. 서버가 Presigned URL을 발급하고 브라우저가 직접 업로드"],
