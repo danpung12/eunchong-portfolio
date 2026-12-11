@@ -51,8 +51,8 @@ const pickon: Project = {
       isDemoData: true,
     },
     {
-      src: "/images/projects/pickon/room-lobby-chat-desktop.png",
-      alt: "PickOn 함께하는 대기실 화면. 왼쪽에 실시간 채팅이, 오른쪽에 방 제목과 참여한 친구 3명, 라운드 선택과 시작하기 버튼이 보인다",
+      src: "/images/projects/pickon/room-lobby-split-desktop.png",
+      alt: "PickOn 함께하는 대기실 화면. 왼쪽에 실시간 채팅이, 오른쪽에 방 제목과 초대 코드, 참여한 친구 3명, 시작 라운드 버튼과 시작하기 버튼이 보인다",
       width: 2880,
       height: 1800,
       viewport: "desktop",
