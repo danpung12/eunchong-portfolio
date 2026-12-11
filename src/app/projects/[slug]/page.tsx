@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProjectArchitectureSection } from "@/components/detail/ProjectArchitectureSection";
@@ -20,11 +20,28 @@ export function generateStaticParams() {
 }
 
 // 상세 페이지 제목과 설명을 프로젝트 데이터에서 만든다
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/projects/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: `${project.title} | 이은총 포트폴리오`, description: project.oneLiner };
+  const title = `${project.title} | 이은총 포트폴리오`;
+  // 카카오톡 등 공유 미리보기에도 프로젝트 제목이 뜨도록 openGraph를 함께 채운다.
+  // openGraph를 새로 정하면 루트의 미리보기 이미지가 빠지므로 부모에서 확정된 이미지를 이어받는다
+  const resolved = await parent;
+  return {
+    title,
+    description: project.oneLiner,
+    openGraph: {
+      title,
+      description: project.oneLiner,
+      url: `/projects/${project.slug}`,
+      images: resolved.openGraph?.images,
+    },
+    twitter: { card: "summary_large_image", title, description: project.oneLiner, images: resolved.twitter?.images },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

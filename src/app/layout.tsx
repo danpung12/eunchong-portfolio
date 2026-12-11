@@ -10,9 +10,23 @@ const pretendard = localFont({
   variable: "--font-pretendard",
 });
 
+const siteTitle = "이은총 | 백엔드 중심 풀스택 개발자 포트폴리오";
+const siteDescription = "기획부터 개발·배포·출시까지, 화면과 서버를 함께 만드는 풀스택 개발자 이은총의 포트폴리오";
+
+// 공유 미리보기 이미지는 같은 폴더의 opengraph-image.png·twitter-image.png 파일 규칙으로 붙는다
 export const metadata: Metadata = {
-  title: "이은총 | 백엔드 중심 풀스택 개발자 포트폴리오",
-  description: "실시간 투표부터 예약·결제까지, 서비스를 만들고 출시한 풀스택 개발자 이은총의 포트폴리오",
+  metadataBase: new URL("https://eunchong-portfolio.vercel.app"),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "이은총 포트폴리오",
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
