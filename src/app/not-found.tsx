@@ -17,7 +17,7 @@ export default function NotFound() {
             </span>
           </div>
           <h1 className="mt-8 text-[28px] leading-[1.3] font-bold tracking-[-0.025em] sm:text-[34px]">
-            찾는 페이지가 없어요
+            찾으시는 페이지가 없습니다
           </h1>
           <p className="mt-3 break-keep text-[16px] leading-[1.7] text-[#5A5753]">
             주소가 바뀌었거나 아직 없는 페이지입니다.

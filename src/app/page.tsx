@@ -1,7 +1,7 @@
-import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { CredentialsGrid } from "@/components/credentials/CredentialsGrid";
 import { EducationMascotIcon, ProfileMascotIllustration } from "@/components/MascotIllustrations";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
+import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/projects";
@@ -26,18 +26,44 @@ function formatDisplayUrl(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
+// 어절이 중간에서 끊기지 않도록 지정한 구절을 한 덩어리로 묶는다
+function KeepTogether({ text, phrase }: { text: string; phrase: string }) {
+  const index = text.indexOf(phrase);
+  if (index === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="whitespace-nowrap">{phrase}</span>
+      {text.slice(index + phrase.length)}
+    </>
+  );
+}
+
 // 리드 문장 중 핵심 구절에만 하단 42% 형광펜 강조를 적용한다
-function LeadLineWithHighlight({ line, phrase }: { line: string; phrase: string }) {
+function LeadLineWithHighlight({ line, phrase, keepPhrase }: { line: string; phrase: string; keepPhrase?: string }) {
   const index = line.indexOf(phrase);
-  if (index === -1) return <>{line}</>;
+  if (index === -1) return keepPhrase ? <KeepTogether text={line} phrase={keepPhrase} /> : <>{line}</>;
   const before = line.slice(0, index);
   const after = line.slice(index + phrase.length);
   return (
     <>
-      {before}
+      {keepPhrase ? <KeepTogether text={before} phrase={keepPhrase} /> : before}
       <mark className="mark-highlight whitespace-nowrap">{phrase}</mark>
       {after}
     </>
+  );
+}
+
+// 요약 타일 근거 문구에서 출원번호·퍼센트 변화 구절을 한 덩어리로 묶고 가운뎃점이 줄 첫머리로 가지 않게 붙인다
+function formatTileNoteLine(line: string) {
+  return line.split(/(\S*\d-\d\S*|약 \d+% 감소)/).map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={part} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part.replaceAll(" · ", "\u00A0· ")
+    ),
   );
 }
 
@@ -47,22 +73,29 @@ export default function Home() {
   const primaryPatent = profile.patents[0];
   const pickon = projects.find((project) => project.slug === "pickon");
 
+  const pickonCaveatParts = pickon?.cardEvidence.caveat.split(" · ") ?? [];
+  const [pickonObservation, pickonDisclaimer] = (pickonCaveatParts[1] ?? "").split(", ");
+
   // 프로필 아래 요약 타일. 큰 글자는 역량, 제목·근거는 src/data의 사실만 쓴다(은총님 확정안 2026-12-11)
-  const summaryTiles = [
+  const summaryTiles: {
+    value: string;
+    label: string;
+    noteLines: { text: string; tailOnWide?: string }[];
+  }[] = [
     {
       value: "기획부터 출시까지",
       label: "기획·개발·배포 전 과정 수행",
-      note: projects.map((project) => project.title).join(" · "),
+      noteLines: [{ text: projects.map((project) => project.title).join(" · ") }],
     },
     {
       value: "웹 · 앱 출시",
       label: "WithArt 출시 · 특허 출원",
-      note: `Google Play 심사 출시 · 통신판매업 신고 · 출원 ${primaryPatent.number}`,
+      noteLines: [{ text: `Google Play 심사 출시 · 통신판매업 신고 · 출원 ${primaryPatent.number}` }],
     },
     {
       value: "프론트·백엔드 풀스택",
       label: "Next.js · NestJS 구현",
-      note: "LeeSNS ID 단위 캐시·Zustand 상태 분리 · 실시간/결제 API",
+      noteLines: [{ text: "LeeSNS ID 단위 캐시·Zustand 상태 분리 · 실시간/결제 API" }],
     },
     ...(pickon
       ? [
@@ -70,7 +103,14 @@ export default function Home() {
             // 측정 조건이 "부하 테스트 아님"이므로 "테스트"가 아니라 측정·모니터링으로 쓴다
             value: "성능 측정·모니터링",
             label: `PickOn 방 복구 ${pickon.cardEvidence.highlight}`,
-            note: `OpenTelemetry 구간 계측 · ${pickon.cardEvidence.caveat}`,
+            // 좁은 4열(lg 이상)에서도 어절이 어색하게 끊기지 않도록 의미 단위로 줄을 나눈다
+            noteLines: [
+              { text: `OpenTelemetry 구간 계측 · ${pickonCaveatParts[0] ?? ""}` },
+              {
+                text: pickonObservation ?? "",
+                tailOnWide: pickonDisclaimer,
+              },
+            ].filter((line) => Boolean(line.text)),
           },
         ]
       : []),
@@ -120,7 +160,7 @@ export default function Home() {
                 <div className="mt-5 max-w-[60ch] space-y-1 break-keep text-[16px] leading-[1.68] text-[#45423E]">
                   {profile.lead.map((line) => (
                     <p key={line}>
-                      <LeadLineWithHighlight line={line} phrase="측정 범위와 함께" />
+                      <LeadLineWithHighlight line={line} phrase="측정 범위와 함께" keepPhrase="성능 개선은" />
                     </p>
                   ))}
                 </div>
@@ -132,7 +172,7 @@ export default function Home() {
                   >
                     대표 프로젝트 보기
                   </a>
-                  <CopyEmailButton email={profile.email} variant="light" />
+                  {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="light" />}
                 </div>
 
                 {/* 김태성 프로필 하단의 Contact. / Channel. 2열 요약 */}
@@ -165,21 +205,6 @@ export default function Home() {
                   <div>
                     <p className="text-[13px] font-bold text-[#2458D3]">Channel.</p>
                     <dl className="mt-2.5 space-y-1.5 text-[14px]">
-                      {githubLink && (
-                        <div className="grid grid-cols-[68px_1fr] items-baseline gap-2">
-                          <dt className="text-[#78746E]">{githubLink.label}</dt>
-                          <dd className="min-w-0">
-                            <a
-                              href={githubLink.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="break-all font-medium text-[#1F2024] underline decoration-[#D4CBBF] underline-offset-4 transition-colors hover:text-[#2458D3] hover:decoration-[#2458D3]"
-                            >
-                              {formatDisplayUrl(githubLink.url)}
-                            </a>
-                          </dd>
-                        </div>
-                      )}
                       {blogLink && (
                         <div className="grid grid-cols-[68px_1fr] items-baseline gap-2">
                           <dt className="text-[#78746E]">{blogLink.label}</dt>
@@ -195,6 +220,21 @@ export default function Home() {
                           </dd>
                         </div>
                       )}
+                      {githubLink && (
+                        <div className="grid grid-cols-[68px_1fr] items-baseline gap-2">
+                          <dt className="text-[#78746E]">{githubLink.label}</dt>
+                          <dd className="min-w-0">
+                            <a
+                              href={githubLink.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="break-all font-medium text-[#1F2024] underline decoration-[#D4CBBF] underline-offset-4 transition-colors hover:text-[#2458D3] hover:decoration-[#2458D3]"
+                            >
+                              {formatDisplayUrl(githubLink.url)}
+                            </a>
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                   </div>
                 </div>
@@ -206,7 +246,7 @@ export default function Home() {
               {summaryTiles.map((tile) => (
                 <li
                   key={tile.label}
-                  className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]"
+                  className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-4 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)] sm:px-5 lg:px-4 xl:px-5"
                 >
                   <div>
                     <p className="text-[21px] font-extrabold tracking-[-0.02em] text-[#2458D3] tabular-nums">
@@ -214,18 +254,18 @@ export default function Home() {
                     </p>
                     <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">{tile.label}</p>
                   </div>
-                  <p className="mt-1.5 break-keep text-[12px] leading-[1.45] text-[#6B6762] tabular-nums">
-                    {/* 출원번호처럼 하이픈이 든 값은 중간에서 끊기지 않게 한 덩어리로 묶는다 */}
-                    {tile.note.split(/(\S*\d-\d\S*)/).map((part, index) =>
-                      index % 2 === 1 ? (
-                        <span key={part} className="whitespace-nowrap">
-                          {part}
-                        </span>
-                      ) : (
-                        // 가운뎃점이 줄 첫머리로 넘어가지 않게 앞 단어와 붙인다
-                        part.replaceAll(" · ", " · ")
-                      ),
-                    )}
+                  <p className="mt-1.5 break-keep text-[12px] leading-[1.45] text-[#6B6762] tabular-nums lg:tracking-[-0.025em] xl:tracking-normal">
+                    {tile.noteLines.map((noteLine) => (
+                      <span key={noteLine.text} className="block">
+                        {formatTileNoteLine(noteLine.text)}
+                        {noteLine.tailOnWide && (
+                          <>
+                            <span className="lg:hidden">{"\u00A0"}· </span>
+                            <span className="whitespace-nowrap lg:block">{noteLine.tailOnWide}</span>
+                          </>
+                        )}
+                      </span>
+                    ))}
                   </p>
                 </li>
               ))}
@@ -334,7 +374,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1080px] px-5 py-16 text-center sm:px-6 sm:py-20">
           <h2 className="text-[28px] font-bold tracking-[-0.025em] text-[#FCFAF7] sm:text-[32px]">연락</h2>
           <p className="mx-auto mt-3 max-w-[46ch] break-keep text-[15px] leading-[1.65] text-[#C8C3BC]">
-            채용이나 프로젝트 협업에 관한 이야기는 이메일로 편하게 보내 주세요.
+            채용이나 프로젝트 협업에 관한 문의는 이메일로 편하게 연락해 주세요.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -344,7 +384,7 @@ export default function Home() {
             >
               {profile.email}
             </a>
-            <CopyEmailButton email={profile.email} variant="dark" />
+            {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="dark" />}
             {profile.links.map((link) => (
               <a
                 key={link.url}
@@ -353,7 +393,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-[10px] border border-[#3A3C44] bg-transparent px-4 py-2.5 text-[14px] font-semibold text-[#F7F4EF] transition-colors hover:border-[#5C606D] hover:bg-[#2A2C32]"
               >
-                <span>{link.label}</span>
+                <span>{link.type === "blog" ? "개발Blog" : link.label}</span>
                 <ExternalArrowIcon className="h-3.5 w-3.5 opacity-80" />
               </a>
             ))}

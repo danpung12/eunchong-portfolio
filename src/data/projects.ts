@@ -98,7 +98,7 @@ const pickon: Project = {
     {
       title: "방 복구 지연을 줄인 DB 연결 풀 조정",
       cause:
-        "OpenTelemetry로 SQL 실행과 DB 연결 획득 시간을 나눠 보니, 일부 요청에서 DB 연결 획득(pg-pool.connect)이 지연됐고 Redis와 SQL 실행 시간은 평소와 비슷했습니다.",
+        "OpenTelemetry로 SQL 실행과 DB 연결 획득 시간을 나누어 확인한 결과, 일부 요청에서 DB 연결 획득(pg-pool.connect)이 지연되었고 Redis와 SQL 실행 시간은 평소와 비슷했습니다.",
       action: "유휴 연결 재생성을 원인 후보로 보고 pg.Pool의 idleTimeoutMillis를 10분으로 설정했습니다.",
       result: "최대 관측 복구 시간이 1,620ms에서 836ms로 줄었습니다.",
       metrics: [
@@ -118,7 +118,7 @@ const pickon: Project = {
       action: "승자 확정과 통계 집계에 조건부 UPDATE를 적용했습니다.",
       steps: [
         { title: "투표 저장", body: "참가자·경기 복합 유일 키로 upsert합니다." },
-        { title: "승자 결정", body: "winner_id가 비어 있을 때만 갱신하고, 이미 확정됐다면 다시 조회합니다." },
+        { title: "승자 결정", body: "winner_id가 비어 있을 때만 갱신하고, 이미 확정되었다면 다시 조회합니다." },
         { title: "통계 집계", body: "winner_counted 갱신에 성공한 트랜잭션만 통계를 늘립니다." },
       ],
       evidenceLinks: [
@@ -283,7 +283,7 @@ const withart: Project = {
     },
     {
       title: "결제 완료와 전시 확정의 상태 분리",
-      action: "결제 승인 전후를 서버에서 검증하고, 결제 완료와 운영자의 전시 확정을 다른 상태로 나눴습니다.",
+      action: "결제 승인 전후를 서버에서 검증하고, 결제 완료와 운영자의 전시 확정을 다른 상태로 분리했습니다.",
       steps: [
         { title: "본인 주문 확인", body: "인증 사용자와 주문번호를 대조합니다." },
         { title: "저장 금액 대조", body: "DB 총액과 요청 금액을 비교합니다." },
@@ -353,7 +353,7 @@ const leesns: Project = {
       type: "api-docs",
       label: "API 문서",
       url: "https://snsservice.onrender.com/api-docs",
-      note: "첫 접속 시 서버가 깨어나는 데 시간이 걸릴 수 있어요",
+      note: "첫 접속 시 서버가 깨어나는 데 시간이 걸릴 수 있습니다.",
     },
   ],
   // LeeSNS 화면 개선 때 시연 데이터로 찍은 캡처(2026-10-25). 데스크톱 피드는 계정이 보이는 푸터를 잘라 1440×900만 쓴다

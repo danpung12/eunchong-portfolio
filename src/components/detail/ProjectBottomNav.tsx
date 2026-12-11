@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import type { Project, SiteProfile } from "@/data/types";
 import { DetailProjectIcon } from "./DetailProjectIcon";
 import { ArrowLeftIcon, ArrowRightIcon, ExternalArrowIcon } from "./DetailIcons";
@@ -75,7 +75,7 @@ export function ProjectBottomNav({ previousProject, nextProject, profile }: Proj
             >
               {profile.email}
             </a>
-            <CopyEmailButton email={profile.email} variant="dark" />
+            {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="dark" />}
             {profile.links.map((link) => (
               <a
                 key={link.url}
@@ -84,7 +84,7 @@ export function ProjectBottomNav({ previousProject, nextProject, profile }: Proj
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-[10px] border border-[#3A3C44] px-4 py-2.5 text-[14px] font-semibold text-[#F7F4EF] transition-colors hover:border-[#5C606D] hover:bg-[#2A2C32]"
               >
-                {link.label}
+                {link.type === "blog" ? "개발Blog" : link.label}
                 <span className="sr-only"> (새 탭)</span>
                 <ExternalArrowIcon className="h-3.5 w-3.5 opacity-80" />
               </a>
