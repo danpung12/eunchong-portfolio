@@ -168,10 +168,17 @@ const withart: Project = {
     tail: "하고 웹·Google Play에 출시했습니다.",
     caveat: "출원번호 제10-2025-0146968호 · 새 예약·결제 백엔드의 구현 현황은 출시 이력과 따로 표시",
   },
+  // 기능 설명은 아래 사례·흐름 데이터와 WallSpace 저장소의 지도·검색 화면을 근거로 한다
   features: [
-    { title: "지도에서 공간 찾기" },
-    { title: "작품과 날짜를 골라 예약·결제" },
-    { title: "공간 등록과 예약 승인" },
+    { title: "지도에서 공간 찾기", body: "작가가 지도와 검색으로 등록된 전시 공간을 찾습니다." },
+    {
+      title: "작품과 날짜를 골라 예약·결제",
+      body: "날짜마다 남은 자리를 확인하고, 서버가 계산한 금액으로 토스 결제를 진행합니다.",
+    },
+    {
+      title: "공간 등록과 예약 승인",
+      body: "운영자가 유휴 벽면을 전시 공간으로 등록하고, 결제된 예약을 수락하거나 거절합니다.",
+    },
   ],
   links: [
     { type: "service", label: "웹 서비스", url: "https://withart.vercel.app" },
@@ -224,11 +231,15 @@ const withart: Project = {
     {
       kind: "flow",
       title: "결제 후 운영자 승인 흐름",
-      steps: [
-        { title: "토스 승인 완료", body: "결제 paid / 예약 pending" },
-        { title: "운영자 수락", body: "예약 confirmed" },
-        { title: "운영자 거절", body: "전액 취소를 확인한 뒤 예약과 결제 cancelled" },
-      ],
+      steps: [{ title: "토스 승인 완료", body: "결제 paid / 예약 pending" }],
+      // 수락과 거절은 순서가 아니라 둘 중 하나만 일어나는 갈림길이다
+      branches: {
+        label: "운영자 결정",
+        options: [
+          { title: "운영자 수락", body: "예약 confirmed" },
+          { title: "운영자 거절", body: "전액 취소를 확인한 뒤 예약과 결제 cancelled" },
+        ],
+      },
       note: "수락·거절·환불은 PR #9에서 진행 중입니다.",
     },
   ],

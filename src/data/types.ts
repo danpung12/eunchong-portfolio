@@ -88,6 +88,8 @@ export type ArchitectureBlock =
       title: string;
       summary?: string;
       steps: Step[];
+      /** 마지막 단계 다음에 둘 중 하나만 일어나는 갈림길(예: 운영자 수락 또는 거절) */
+      branches?: { label: string; options: Step[] };
       note?: string;
     };
 
