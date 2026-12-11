@@ -134,6 +134,7 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
                             width={screen.width}
                             height={screen.height}
                             sizes="(min-width: 1080px) 660px, (min-width: 768px) 62vw, 88vw"
+                            quality={90}
                             loading={index === 0 ? "eager" : "lazy"}
                             className="block aspect-[16/10] h-auto w-full object-cover object-top"
                           />
@@ -167,6 +168,7 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
                             width={screen.width}
                             height={screen.height}
                             sizes="212px"
+                            quality={90}
                             loading={index === 0 ? "eager" : "lazy"}
                             className="block aspect-[390/844] h-auto w-full object-cover object-top"
                           />
@@ -198,7 +200,7 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
         }}
         className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center bg-transparent p-3 backdrop:bg-[#1F2024]/80 backdrop:backdrop-blur-[2px] open:flex sm:p-8"
       >
-        <div className="flex max-h-full w-full max-w-[1040px] flex-col overflow-hidden rounded-[18px] bg-[#FCFAF7] shadow-2xl">
+        <div className="flex max-h-full w-full max-w-[1280px] flex-col overflow-hidden rounded-[18px] bg-[#FCFAF7] shadow-2xl">
           <div className="flex items-center justify-between gap-4 border-b border-[#E4DCD1] px-4 py-3 sm:px-5">
             <div className="min-w-0">
               <p className="truncate text-[14px] font-semibold text-[#1F2024]">
@@ -251,11 +253,12 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
                 alt={activeScreen.alt}
                 width={activeScreen.width}
                 height={activeScreen.height}
-                sizes={activeScreen.viewport === "mobile" ? "360px" : "(min-width: 1080px) 960px, 92vw"}
+                sizes={activeScreen.viewport === "mobile" ? "420px" : "(min-width: 1320px) 1200px, 92vw"}
+                quality={90}
                 className={
                   activeScreen.viewport === "mobile"
-                    ? "h-auto max-h-[76dvh] w-auto max-w-full rounded-[16px] object-contain ring-1 ring-black/10"
-                    : "h-auto max-h-[76dvh] w-full max-w-[960px] rounded-[10px] object-contain ring-1 ring-black/10"
+                    ? "h-auto max-h-[80dvh] w-auto max-w-full rounded-[16px] object-contain ring-1 ring-black/10"
+                    : "h-auto max-h-[80dvh] w-full max-w-[1200px] rounded-[10px] object-contain ring-1 ring-black/10"
                 }
               />
             )}
