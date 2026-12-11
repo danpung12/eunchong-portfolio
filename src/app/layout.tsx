@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${pretendard.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-[#FCFAF7] text-[#1F2024] font-sans">{children}</body>
     </html>
   );

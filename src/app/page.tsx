@@ -100,12 +100,13 @@ export default function Home() {
     ...(pickon
       ? [
           {
-            // 측정 조건이 "부하 테스트 아님"이므로 "테스트"가 아니라 측정·모니터링으로 쓴다
-            value: "성능 측정·모니터링",
-            label: `PickOn 방 복구 ${pickon.cardEvidence.highlight}`,
+            // 측정 조건이 "부하 테스트 아님"이므로 "테스트"가 아니라 측정·개선으로 쓴다
+            value: "성능 측정·개선",
+            // 제목은 무엇을 고쳤는지, 수치는 회색 근거 줄 첫머리에 둔다
+            label: "새로고침 시 방 복구 지연 개선",
             // 좁은 4열(lg 이상)에서도 어절이 어색하게 끊기지 않도록 의미 단위로 줄을 나눈다
             noteLines: [
-              { text: `OpenTelemetry 구간 계측 · ${pickonCaveatParts[0] ?? ""}` },
+              { text: `PickOn 방 복구 ${pickon.cardEvidence.highlight}` },
               {
                 text: pickonObservation ?? "",
                 tailOnWide: pickonDisclaimer,
@@ -160,7 +161,7 @@ export default function Home() {
                 <div className="mt-5 max-w-[60ch] space-y-1 break-keep text-[16px] leading-[1.68] text-[#45423E]">
                   {profile.lead.map((line) => (
                     <p key={line}>
-                      <LeadLineWithHighlight line={line} phrase="측정 범위와 함께" keepPhrase="성능 개선은" />
+                      <LeadLineWithHighlight line={line} phrase="풀스택으로 구현" keepPhrase="성능 문제는" />
                     </p>
                   ))}
                 </div>
@@ -196,6 +197,12 @@ export default function Home() {
                           <dt className="text-[#78746E]">학력</dt>
                           <dd className="break-keep font-medium text-[#1F2024]">
                             {primaryEducation.school} {primaryEducation.major}
+                            {primaryEducation.status && (
+                              <span className="whitespace-nowrap font-normal text-[#78746E]">
+                                {" "}
+                                · {primaryEducation.period.split("~").pop()?.trim()} {primaryEducation.status}
+                              </span>
+                            )}
                           </dd>
                         </div>
                       )}
@@ -241,7 +248,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 히어로 하단 요약 타일 4칸: 전 과정 수행, 출시·특허, 풀스택, 성능 근거(수치는 측정 범위와 함께) */}
+            {/* 히어로 하단 요약 타일 4칸: 전 과정 수행, 출시·특허, 풀스택, 성능 측정·개선(수치는 회색 근거 줄에 측정 범위와 함께) */}
             <ul className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               {summaryTiles.map((tile) => (
                 <li
