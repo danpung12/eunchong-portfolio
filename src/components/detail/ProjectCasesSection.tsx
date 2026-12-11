@@ -12,6 +12,9 @@ interface NarrativeField {
 // 원인·조치·결과 열 수. 데이터에 있는 항목 수만큼만 나눈다
 const narrativeColumns = ["", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2 xl:grid-cols-4"];
 
+// 사례마다 붙는 앵커. 왼쪽 목차가 이 주소로 이동한다
+const caseAnchor = (index: number) => `case-${index + 1}`;
+
 function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
   const headingId = `case-${index + 1}-title`;
   const fields: NarrativeField[] = [
@@ -24,17 +27,19 @@ function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
   const steps = item.steps ?? [];
 
   return (
-    <article aria-labelledby={headingId}>
+    // 사례 사이는 진한 먹색 선으로 끊고, 사례 안의 원인·조치 칸은 연한 선으로 나눈다
+    <article id={caseAnchor(index)} aria-labelledby={headingId} className="scroll-mt-24 border-t-2 border-[#1F2024] pt-5 sm:pt-6">
+      <p className="text-[14px] font-semibold text-[#6B6762] tabular-nums">사례 {index + 1}</p>
       <h3
         id={headingId}
-        className="max-w-[36rem] text-[22px] leading-[1.35] font-bold tracking-[-0.022em] text-balance text-[#1F2024] sm:text-[24px]"
+        className="mt-1.5 max-w-[36rem] text-[24px] leading-[1.3] font-bold tracking-[-0.025em] text-balance text-[#1F2024] sm:text-[28px]"
       >
         {item.title}
       </h3>
 
       {/* 문제 → 원인 → 조치 → 결과를 왼쪽에서 오른쪽으로 읽히게 나란히 두고, 열 사이 선 끝에 진행 방향을 표시한다 */}
       {fields.length > 0 && (
-        <dl className={`mt-6 grid grid-cols-1 gap-x-8 gap-y-6 ${narrativeColumns[fields.length - 1]}`}>
+        <dl className={`mt-7 grid grid-cols-1 gap-x-8 gap-y-6 ${narrativeColumns[fields.length - 1]}`}>
           {fields.map((field, fieldIndex) => (
             <div key={field.label} className="relative border-t border-[#DDD3C6] pt-3.5">
               {fieldIndex < fields.length - 1 && (
@@ -57,14 +62,14 @@ function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
         </dl>
       )}
 
-      {/* 비교 지표: 바뀐 값을 크게, 이전 값과 측정 범위를 바로 아래 작게 */}
+      {/* 비교 지표: 바뀐 값을 크게(사례 제목보다는 작게), 이전 값과 측정 범위를 바로 아래 작게 */}
       {metrics.length > 0 && (
         <div className="mt-10">
           <dl className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
             {metrics.map((metric) => (
               <div key={metric.label}>
                 <dt className="text-[14px] font-semibold text-[#5A5753]">{metric.label}</dt>
-                <dd className="mt-2 text-[38px] leading-[1.1] font-extrabold tracking-[-0.035em] text-[#1F2024] tabular-nums sm:text-[44px]">
+                <dd className="mt-2 text-[30px] leading-[1.15] font-extrabold tracking-[-0.03em] text-[#1F2024] tabular-nums sm:text-[34px]">
                   <span className="sr-only">변경 후 </span>
                   {metric.after}
                 </dd>
@@ -139,6 +144,24 @@ export function ProjectCasesSection({ cases }: { cases: ProjectCase[] }) {
       id="cases"
       title="문제 해결과 구현"
       description="부딪힌 문제와 직접 구현한 부분을 근거 링크와 함께 정리했습니다."
+      aside={
+        // 사례가 몇 개이고 각각 무엇인지 먼저 보여 주는 목차
+        <nav aria-label="사례 목록">
+          <ol className="border-t border-[#DDD3C6]">
+            {cases.map((item, index) => (
+              <li key={item.title} className="border-b border-[#DDD3C6]">
+                <a
+                  href={`#${caseAnchor(index)}`}
+                  className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2 py-2.5 text-[14px] leading-[1.5] font-medium text-pretty text-[#45423E] transition-colors hover:text-[#1F2024]"
+                >
+                  <span className="font-semibold text-[#9A8F80] tabular-nums">{index + 1}</span>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      }
     >
       <div className="space-y-16 sm:space-y-20">
         {cases.map((item, index) => (
