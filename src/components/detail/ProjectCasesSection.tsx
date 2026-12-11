@@ -1,16 +1,24 @@
 import type { ProjectCase } from "@/data/types";
 import { DetailSection } from "./DetailSection";
-import { ArrowRightIcon, ExternalArrowIcon } from "./DetailIcons";
+import { CaseFieldIcon, ExternalArrowIcon } from "./DetailIcons";
 import { joinMiddleDots } from "./detailText";
 
 interface NarrativeField {
+  kind: "problem" | "cause" | "action" | "result";
   label: string;
   value: string;
-  isResult?: boolean;
 }
 
 // 원인·조치·결과 열 수. 데이터에 있는 항목 수만큼만 나눈다
 const narrativeColumns = ["", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2 xl:grid-cols-4"];
+
+// 칸 이름 옆 아이콘 원의 색. 문제(빨강)·원인(회색)·조치(주황)·결과(파랑)가 서로 다르게 보이도록 나눈다
+const fieldIconTone: Record<NarrativeField["kind"], string> = {
+  problem: "bg-[#FBE5E3] text-[#B93A2C]",
+  cause: "bg-[#F1EBE3] text-[#5A5753]",
+  action: "bg-[#FBE9D7] text-[#B85C12]",
+  result: "bg-[#E6EDFB] text-[#2458D3]",
+};
 
 // 사례마다 붙는 앵커. 왼쪽 목차가 이 주소로 이동한다
 const caseAnchor = (index: number) => `case-${index + 1}`;
@@ -18,10 +26,10 @@ const caseAnchor = (index: number) => `case-${index + 1}`;
 function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
   const headingId = `case-${index + 1}-title`;
   const fields: NarrativeField[] = [
-    ...(item.problem ? [{ label: "문제", value: item.problem }] : []),
-    ...(item.cause ? [{ label: "원인", value: item.cause }] : []),
-    ...(item.action ? [{ label: "조치", value: item.action }] : []),
-    ...(item.result ? [{ label: "결과", value: item.result, isResult: true }] : []),
+    ...(item.problem ? [{ kind: "problem" as const, label: "문제", value: item.problem }] : []),
+    ...(item.cause ? [{ kind: "cause" as const, label: "원인", value: item.cause }] : []),
+    ...(item.action ? [{ kind: "action" as const, label: "조치", value: item.action }] : []),
+    ...(item.result ? [{ kind: "result" as const, label: "결과", value: item.result }] : []),
   ];
   const metrics = item.metrics ?? [];
   const steps = item.steps ?? [];
@@ -37,28 +45,33 @@ function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
         {item.title}
       </h3>
 
-      {/* 문제 → 원인 → 조치 → 결과를 왼쪽에서 오른쪽으로 읽히게 나란히 두고, 열 사이 선 끝에 진행 방향을 표시한다 */}
+      {/* 문제 → 원인 → 조치 → 결과를 나란히 둔다. 칸 사이는 선 대신 칸 이름 옆 아이콘으로 구분한다 */}
       {fields.length > 0 && (
         <dl className={`mt-7 grid grid-cols-1 gap-x-8 gap-y-6 ${narrativeColumns[fields.length - 1]}`}>
-          {fields.map((field, fieldIndex) => (
-            <div key={field.label} className="relative border-t border-[#DDD3C6] pt-3.5">
-              {fieldIndex < fields.length - 1 && (
-                <ArrowRightIcon
-                  className={`absolute top-0 -right-[23px] h-3.5 w-3.5 -translate-y-1/2 text-[#9A8F80] ${
-                    fields.length === 4 ? "hidden xl:block" : "hidden md:block"
+          {fields.map((field) => {
+            const isResult = field.kind === "result";
+            return (
+              <div key={field.label}>
+                <dt className="flex items-center gap-2 text-[14.5px] font-semibold text-[#1F2024]">
+                  <span
+                    className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full ${
+                      fieldIconTone[field.kind]
+                    }`}
+                  >
+                    <CaseFieldIcon kind={field.kind} />
+                  </span>
+                  {field.label}
+                </dt>
+                <dd
+                  className={`mt-2.5 max-w-[40rem] text-[15.5px] leading-[1.7] text-pretty tabular-nums ${
+                    isResult ? "font-semibold text-[#1F2024]" : "text-[#45423E]"
                   }`}
-                />
-              )}
-              <dt className="text-[13.5px] font-semibold text-[#6B6762]">{field.label}</dt>
-              <dd
-                className={`mt-2 max-w-[40rem] text-[15.5px] leading-[1.7] text-pretty tabular-nums ${
-                  field.isResult ? "font-semibold text-[#1F2024]" : "text-[#45423E]"
-                }`}
-              >
-                {joinMiddleDots(field.value)}
-              </dd>
-            </div>
-          ))}
+                >
+                  {joinMiddleDots(field.value)}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       )}
 

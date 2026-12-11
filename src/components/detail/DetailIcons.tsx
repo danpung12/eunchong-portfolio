@@ -68,3 +68,36 @@ export function CloseIcon({ className = "h-5 w-5" }: { className?: string }) {
     </svg>
   );
 }
+
+/** 사례의 문제·원인·조치·결과 칸 이름 옆 아이콘 */
+export function CaseFieldIcon({ kind, className = "h-4 w-4" }: { kind: "problem" | "cause" | "action" | "result"; className?: string }) {
+  const stroke = { stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      {kind === "problem" && (
+        <>
+          <path d="M8 2.5L14 13H2L8 2.5Z" {...stroke} />
+          <path d="M8 6.6V9.2M8 11.2V11.3" {...stroke} />
+        </>
+      )}
+      {kind === "cause" && (
+        <>
+          <circle cx="7" cy="7" r="4.25" {...stroke} />
+          <path d="M10.2 10.2L13.5 13.5" {...stroke} />
+        </>
+      )}
+      {kind === "action" && (
+        <path
+          d="M10.6 2.7a3 3 0 0 0-3.9 3.9L2.8 10.5a1.2 1.2 0 0 0 1.7 1.7l3.9-3.9a3 3 0 0 0 3.9-3.9l-1.8 1.8-1.5-.2-.2-1.5 1.8-1.8Z"
+          {...stroke}
+        />
+      )}
+      {kind === "result" && (
+        <>
+          <circle cx="8" cy="8" r="5.75" {...stroke} />
+          <path d="M5.5 8.2L7.2 9.9L10.6 6.4" {...stroke} />
+        </>
+      )}
+    </svg>
+  );
+}
