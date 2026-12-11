@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { CredentialsGrid } from "@/components/credentials/CredentialsGrid";
 import { EducationMascotIcon, ProfileMascotIllustration } from "@/components/MascotIllustrations";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
@@ -39,9 +40,10 @@ function KeepTogether({ text, phrase }: { text: string; phrase: string }) {
   );
 }
 
-// 리드 문장 중 핵심 구절에만 하단 42% 형광펜 강조를 적용한다
-function LeadLineWithHighlight({ line, phrase, keepPhrase }: { line: string; phrase: string; keepPhrase?: string }) {
-  const index = line.indexOf(phrase);
+// 리드 문장 중 핵심 구절에만 하단 42% 형광펜 강조를 적용한다(한 줄에 처음 찾은 구절 하나)
+function LeadLineWithHighlight({ line, phrases, keepPhrase }: { line: string; phrases: string[]; keepPhrase?: string }) {
+  const phrase = phrases.find((candidate) => line.includes(candidate)) ?? "";
+  const index = phrase ? line.indexOf(phrase) : -1;
   if (index === -1) return keepPhrase ? <KeepTogether text={line} phrase={keepPhrase} /> : <>{line}</>;
   const before = line.slice(0, index);
   const after = line.slice(index + phrase.length);
@@ -49,7 +51,7 @@ function LeadLineWithHighlight({ line, phrase, keepPhrase }: { line: string; phr
     <>
       {keepPhrase ? <KeepTogether text={before} phrase={keepPhrase} /> : before}
       <mark className="mark-highlight whitespace-nowrap">{phrase}</mark>
-      {after}
+      {keepPhrase ? <KeepTogether text={after} phrase={keepPhrase} /> : after}
     </>
   );
 }
@@ -161,7 +163,16 @@ export default function Home() {
                 <div className="mt-5 max-w-[60ch] space-y-1 break-keep text-[16px] leading-[1.68] text-[#45423E]">
                   {profile.lead.map((line) => (
                     <p key={line}>
-                      <LeadLineWithHighlight line={line} phrase="풀스택으로 구현" keepPhrase="성능 문제는" />
+                      {line.split("\n").map((part, index) => (
+                        <Fragment key={part}>
+                          {index > 0 && <br />}
+                          <LeadLineWithHighlight
+                            line={part}
+                            phrases={["풀스택으로 구현", "기획·개발·배포 전 과정"]}
+                            keepPhrase="Google Play에 출시하였고,"
+                          />
+                        </Fragment>
+                      ))}
                     </p>
                   ))}
                 </div>

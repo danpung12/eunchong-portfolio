@@ -227,7 +227,7 @@ export interface Patent {
  *
  * - name, role, roleDetail: 이름과 직무 라벨
  * - headline: 홈 h1. 배열 한 칸이 데스크톱 기준 한 줄이다
- * - lead: 홈 리드 문장
+ * - lead: 홈 리드 문장. 문장 안의 줄바꿈 문자(\n)에서 줄을 바꾼다
  * - leadIsDraft: 리드 문장이 아직 확정되지 않았으면 true
  * - education, certifications: 학력과 자격증
  * - patents: 특허(학력·자격 구역에 함께 보여 준다)
