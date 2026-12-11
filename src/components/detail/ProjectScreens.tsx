@@ -12,12 +12,17 @@ interface ProjectScreensProps {
   screens: ScreenImage[];
 }
 
-// 캡처 위에 얹는 확대 안내. 버튼 이름에 함께 읽히도록 글자는 숨기지 않는다
-function ZoomHint() {
+// 캡처 위에 얹는 확대 안내. 버튼 이름에 함께 읽히도록 글자는 지우지 않는다.
+// compact: 좁은 화면의 2열 휴대폰 틀에서는 글자를 화면에서만 숨기고 아이콘만 보인다
+function ZoomHint({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[12px] font-semibold text-[#1F2024] shadow-[0_2px_8px_rgba(31,32,36,0.12)] ring-1 ring-black/5">
+    <span
+      className={`absolute inline-flex items-center gap-1 rounded-full bg-white/92 py-1 text-[12px] font-semibold text-[#1F2024] shadow-[0_2px_8px_rgba(31,32,36,0.12)] ring-1 ring-black/5 ${
+        compact ? "right-2 bottom-2 px-1.5 sm:right-3 sm:bottom-3 sm:px-2.5" : "right-3 bottom-3 px-2.5"
+      }`}
+    >
       <ExpandIcon className="h-3 w-3" />
-      크게 보기
+      <span className={compact ? "max-sm:sr-only" : undefined}>크게 보기</span>
     </span>
   );
 }
@@ -58,6 +63,10 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
   const indexed = screens.map((screen, index) => ({ screen, index }));
   const desktopScreens = indexed.filter((item) => item.screen.viewport === "desktop");
   const mobileScreens = indexed.filter((item) => item.screen.viewport === "mobile");
+  // 휴대폰 화면이 많으면(앱 프로젝트) 옆 열 대신 아래에 3열로 깐다. 휴대폰 화면만 있을 때도 같다
+  const phoneGrid = desktopScreens.length === 0 || mobileScreens.length > 2;
+  // 그때 데스크톱 화면이 여러 장이면 위 줄에 두 장씩 나란히 놓는다
+  const desktopSideBySide = phoneGrid && desktopScreens.length > 1;
   const activeScreen = activeIndex !== null ? screens[activeIndex] : null;
 
   function openAt(index: number) {
@@ -102,12 +111,12 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
 
           {/* 데스크톱 화면이 여러 장이면 모바일 화면을 세로 가운데에 두어 한쪽이 비어 보이지 않게 한다 */}
           <div
-            className={`relative grid grid-cols-1 gap-x-10 gap-y-9 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14 ${
-              desktopScreens.length > 1 ? "md:items-center" : "md:items-end"
-            }`}
+            className={`relative grid grid-cols-1 gap-x-10 gap-y-9 lg:gap-x-14 ${
+              phoneGrid ? "" : "md:grid-cols-[minmax(0,1fr)_auto]"
+            } ${desktopScreens.length > 1 ? "md:items-center" : "md:items-end"}`}
           >
             {desktopScreens.length > 0 && (
-              <div className="min-w-0 space-y-9">
+              <div className={desktopSideBySide ? "grid min-w-0 gap-x-8 gap-y-9 md:grid-cols-2" : "min-w-0 space-y-9"}>
                 {desktopScreens.map(({ screen, index }) => (
                   <figure key={screen.src}>
                     <button
@@ -133,7 +142,11 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
                             alt={screen.alt}
                             width={screen.width}
                             height={screen.height}
-                            sizes="(min-width: 1080px) 660px, (min-width: 768px) 62vw, 88vw"
+                            sizes={
+                              desktopSideBySide
+                                ? "(min-width: 1080px) 470px, (min-width: 768px) 44vw, 88vw"
+                                : "(min-width: 1080px) 660px, (min-width: 768px) 62vw, 88vw"
+                            }
                             quality={90}
                             loading={index === 0 ? "eager" : "lazy"}
                             className="block aspect-[16/10] h-auto w-full object-cover object-top"
@@ -149,9 +162,15 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
             )}
 
             {mobileScreens.length > 0 && (
-              <div className="flex flex-wrap justify-center gap-8 md:justify-end">
+              <div
+                className={
+                  phoneGrid
+                    ? "grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:gap-x-12"
+                    : "flex flex-wrap justify-center gap-8 md:justify-end"
+                }
+              >
                 {mobileScreens.map(({ screen, index }) => (
-                  <figure key={screen.src} className="w-[188px] sm:w-[200px] lg:w-[212px]">
+                  <figure key={screen.src} className={phoneGrid ? "min-w-0" : "w-[188px] sm:w-[200px] lg:w-[212px]"}>
                     <button
                       ref={(element) => {
                         triggerRefs.current[index] = element;
@@ -167,12 +186,12 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
                             alt={screen.alt}
                             width={screen.width}
                             height={screen.height}
-                            sizes="212px"
+                            sizes={phoneGrid ? "(min-width: 1080px) 260px, (min-width: 640px) 28vw, 44vw" : "212px"}
                             quality={90}
                             loading={index === 0 ? "eager" : "lazy"}
-                            className="block aspect-[390/844] h-auto w-full object-cover object-top"
+                            className="block h-auto w-full"
                           />
-                          <ZoomHint />
+                          <ZoomHint compact={phoneGrid} />
                         </span>
                       </span>
                     </button>
