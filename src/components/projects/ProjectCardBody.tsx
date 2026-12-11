@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/types";
+import { projectIcons } from "./projectIcons";
 
 interface ProjectCardBodyProps {
   project: Project;
@@ -29,12 +31,13 @@ function ArrowRightIcon() {
   );
 }
 
-// 배지 → 제목 → 한 줄 소개 → 직접 담당 → 핵심 근거(형광펜 + 측정 범위) → 기간 → 기술 칩 → 자세히 보기
+// 배지 → 제목 → 한 줄 소개 → 역할 → 핵심 근거(형광펜 + 측정 범위) → 기간 → 기술 칩 → 자세히 보기
 export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
   const isFeatured = size === "featured";
   const visibleStack = isFeatured ? project.stack : project.stack.slice(0, GRID_STACK_LIMIT);
   const hiddenStack = project.stack.slice(visibleStack.length);
   const { lead, highlight, tail, caveat } = project.cardEvidence;
+  const icon = projectIcons[project.slug];
 
   return (
     <>
@@ -49,10 +52,30 @@ export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
       <h3
         className={
           isFeatured
-            ? "mt-3 text-[28px] leading-[1.2] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[32px]"
-            : "mt-3 text-[22px] leading-[1.25] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[24px]"
+            ? "mt-3 flex items-center gap-3 text-[28px] leading-[1.2] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[32px]"
+            : "mt-3 flex items-center gap-2.5 text-[22px] leading-[1.25] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[24px]"
         }
       >
+        {icon.bare ? (
+          // 배경이 투명한 가로형 마크는 타일 없이 제목 높이에 맞춰 그대로 둔다
+          <Image
+            src={icon.src}
+            alt=""
+            width={icon.width}
+            height={icon.height}
+            className={`w-auto shrink-0 ${isFeatured ? "h-8" : "h-7"}`}
+          />
+        ) : (
+          <Image
+            src={icon.src}
+            alt=""
+            width={icon.width}
+            height={icon.height}
+            className={`shrink-0 bg-white object-contain ring-1 ring-black/5 ${
+              isFeatured ? "h-10 w-10 rounded-xl" : "h-8 w-8 rounded-[10px]"
+            }`}
+          />
+        )}
         {project.title}
       </h3>
 
@@ -60,7 +83,7 @@ export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
 
       <dl className="mt-4 space-y-3 text-[14px] leading-[1.65]">
         <div>
-          <dt className="mr-2 inline font-semibold text-[#1F2024]">직접 담당</dt>
+          <dt className="mr-2 inline font-semibold text-[#1F2024]">역할</dt>
           <dd className="inline break-keep text-[#3D3A37]">{project.directScope}</dd>
         </div>
         <div>
