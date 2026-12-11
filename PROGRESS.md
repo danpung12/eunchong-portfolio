@@ -41,7 +41,7 @@
 | `public/images/projects/withart/`, `leesns/` | **임시** 캡처. WithArt는 로그인 화면, LeeSNS는 로그인 전 피드(테스트 글). 같은 크기로 교체하면 데이터 수정 없이 바뀐다 |
 
 - 콘텐츠의 기준은 가독성개선본 PDF다. PDF에 없는 설명은 만들지 않았다. 그래서 WithArt 핵심 기능은 제목만 있다. 세 프로젝트 모두 개인 프로젝트다(12/11 은총님 확인).
-- 형광펜 위치는 데이터의 `cardEvidence.highlight`(홈 카드), `heroEvidence.highlight`(상세 상단) 두 곳뿐이다.
+- 형광펜 위치는 데이터의 `cardEvidence.highlight` 한 곳이다. 홈 카드와 상세 상단 명세의 `keyPointLabel` 줄(예: 핵심 성과)에 같은 문장을 쓴다. 상세 상단의 큰 제목은 `oneLiner`(무엇인지), 그 아래 작은 설명은 `intro`(어떻게 쓰는지)다.
 - `cacheComponents`는 껐다. 켜 두면 없는 상세 주소도 200으로 응답한다.
 - 캡처는 Playwright + 로컬 Chrome으로 찍었다. PickOn은 "최애 음식 이상형 월드컵"을 혼자 하기 8강으로 시작한 화면이다. 이 과정에서 운영 서비스에 혼자 하기 방 2개(`1609e`, `c182e`)가 만들어졌다. 첫 화면 캡처는 실존 인물·애니메이션 이미지가 보여서 쓰지 않았다.
 

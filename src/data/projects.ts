@@ -6,7 +6,9 @@ import type { Project } from "./types";
 const pickon: Project = {
   slug: "pickon",
   title: "PickOn",
-  oneLiner: "친구들과 두 후보 중 하나를 고르는 온라인 이상형 월드컵",
+  oneLiner: "친구들과 함께하는 온라인 이상형 월드컵",
+  intro:
+    "친구들과 한 방에서 두 후보 중 하나에 투표하고, 채팅하며 우승자를 가립니다. 중간에 나갔다 들어와도 진행 중인 라운드와 채팅이 이어집니다.",
   category: "개인 프로젝트",
   period: "2026.05 ~ 진행 중",
   directScope: "백엔드 설계·개발·배포",
@@ -16,12 +18,7 @@ const pickon: Project = {
     highlight: "1,620 → 836ms",
     caveat: "약 48% 감소 · 운영 환경 변경 후 8회 관측, 부하 테스트 아님",
   },
-  heroEvidence: {
-    lead: "OpenTelemetry로 SQL 실행과 DB 연결 획득을 나눠 측정해 최대 관측 방 복구 시간을 ",
-    highlight: "1,620 → 836ms",
-    tail: "로 줄였습니다.",
-    caveat: "약 48% 감소 · 운영 환경 변경 후 8회 관측, 부하 테스트 아님",
-  },
+  keyPointLabel: "핵심 성과",
   features: [
     { title: "공동 투표와 실시간 채팅", body: "초대 링크로 같은 방에서 투표하고 대화합니다." },
     { title: "재접속 이어하기", body: "진행 중인 라운드와 최근 채팅을 복원합니다." },
@@ -164,7 +161,9 @@ const pickon: Project = {
 const withart: Project = {
   slug: "withart",
   title: "WithArt",
-  oneLiner: "전시 작가와 공간 운영자를 연결하는 예약 서비스",
+  oneLiner: "아마추어 작가가 가게에 작품을 전시하는 예약 서비스",
+  intro:
+    "전시할 곳이 필요한 아마추어 작가와 가게를 작품으로 꾸미고 싶은 사장님을 연결합니다. 작가는 지도에서 가게 벽면을 찾아 날짜를 골라 예약·결제하고, 사장님은 남는 벽을 등록해 예약을 승인합니다.",
   category: "개인 프로젝트",
   period: "2025.09 ~ 진행 중",
   directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~)",
@@ -174,12 +173,7 @@ const withart: Project = {
     highlight: "특허 출원",
     caveat: "출원번호 제10-2025-0146968호 · 웹·Google Play 출시",
   },
-  heroEvidence: {
-    lead: "사용하지 않는 벽면을 전시 공간으로 연결하는 서비스를 기획해 ",
-    highlight: "특허 출원",
-    tail: "하고 웹·Google Play에 출시했습니다.",
-    caveat: "출원번호 제10-2025-0146968호 · 새 예약·결제 백엔드의 구현 현황은 출시 이력과 따로 표시",
-  },
+  keyPointLabel: "핵심 성과",
   // 기능 설명은 아래 사례·흐름 데이터와 WallSpace 저장소의 지도·검색 화면을 근거로 한다
   features: [
     { title: "지도에서 공간 찾기", body: "작가가 지도와 검색으로 등록된 전시 공간을 찾습니다." },
@@ -366,7 +360,9 @@ const withart: Project = {
 const leesns: Project = {
   slug: "leesns",
   title: "LeeSNS",
-  oneLiner: "관심 있는 사람의 글을 보고 대화하는 SNS",
+  oneLiner: "글과 사진을 나누고 DM으로 대화하는 SNS",
+  intro:
+    "피드에 글과 사진을 올리고 댓글·좋아요로 반응하며, 실시간 DM과 알림을 주고받습니다. 내 게시글의 조회 추이도 볼 수 있습니다.",
   category: "개인 프로젝트",
   period: "2026.03 ~ 2026.05",
   directScope: "백엔드 개발과 배포, 초기 프론트엔드의 피드 캐시·팝업·보호 경로 구현",
@@ -377,12 +373,7 @@ const leesns: Project = {
     tail: "에 저장",
     caveat: "TanStack Query로 서버 데이터, Zustand로 화면 상태를 분리",
   },
-  heroEvidence: {
-    lead: "TanStack Query로 서버 데이터를, Zustand로 화면 상태를 나누고 피드를 ",
-    highlight: "게시글 ID 단위 캐시",
-    tail: "로 관리했습니다.",
-    caveat: "목록은 ID와 커서만 보관하고 본문은 ID별 캐시에 저장",
-  },
+  keyPointLabel: "핵심 구현",
   features: [
     { title: "피드·소셜 활동", body: "공개 글, 이미지 게시, 댓글과 좋아요" },
     { title: "실시간 DM·알림", body: "사용자 간 메시지와 활동 알림" },
