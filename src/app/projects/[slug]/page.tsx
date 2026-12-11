@@ -4,9 +4,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ProjectArchitectureSection } from "@/components/detail/ProjectArchitectureSection";
 import { ProjectBottomNav } from "@/components/detail/ProjectBottomNav";
 import { ProjectCasesSection } from "@/components/detail/ProjectCasesSection";
-import { ProjectHeroDossier } from "@/components/detail/ProjectHeroDossier";
-import { ProjectScreensShowcase } from "@/components/detail/ProjectScreensShowcase";
-import { ProjectVerificationSection } from "@/components/detail/ProjectVerificationSection";
+import { ProjectFeaturesSection } from "@/components/detail/ProjectFeaturesSection";
+import { ProjectHero, type JumpItem } from "@/components/detail/ProjectHero";
+import { ProjectScreens } from "@/components/detail/ProjectScreens";
+import { ProjectVerificationSection, hasVerificationContent } from "@/components/detail/ProjectVerificationSection";
 import { profile } from "@/data/profile";
 import { getNextProject, getProject, getProjects, getProjectSlugs } from "@/lib/projects";
 
@@ -37,14 +38,22 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const previousProject = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
   const nextProject = getNextProject(project.slug);
 
+  // 상단 바로가기는 실제로 렌더링되는 본문 구역만 가리킨다
+  const jumpItems: JumpItem[] = [
+    ...(project.architecture.length > 0 ? [{ href: "#architecture", label: "구조와 흐름" }] : []),
+    ...(project.cases.length > 0 ? [{ href: "#cases", label: "문제 해결과 구현" }] : []),
+    ...(hasVerificationContent(project) ? [{ href: "#verification", label: "검증 범위와 출처" }] : []),
+  ];
+
   return (
     <div className="flex min-h-full flex-col bg-[#FCFAF7] text-[#1F2024]">
       <SiteHeader name={profile.name} />
 
-      <main id="main-content" className="flex-1">
-        <ProjectHeroDossier project={project} />
-        <ProjectScreensShowcase projectTitle={project.title} screens={project.screens} />
-        <ProjectArchitectureSection blocks={project.architecture} />
+      <main id="main-content" className="flex-1 break-keep wrap-break-word">
+        <ProjectHero project={project} jumpItems={jumpItems} />
+        <ProjectScreens slug={project.slug} projectTitle={project.title} screens={project.screens} />
+        <ProjectFeaturesSection features={project.features} />
+        <ProjectArchitectureSection slug={project.slug} blocks={project.architecture} />
         <ProjectCasesSection cases={project.cases} />
         <ProjectVerificationSection project={project} />
       </main>

@@ -1,132 +1,127 @@
-import type { ArchitectureBlock } from "@/data/types";
-import { ArrowRightIcon } from "./DetailIcons";
+import { projectTints } from "@/components/projects/projectTints";
+import type { ArchitectureBlock, ProjectSlug } from "@/data/types";
+import { DetailSection } from "./DetailSection";
+import { joinMiddleDots } from "./detailText";
 
 interface ProjectArchitectureSectionProps {
+  slug: ProjectSlug;
   blocks: ArchitectureBlock[];
 }
 
-export function ProjectArchitectureSection({ blocks }: ProjectArchitectureSectionProps) {
-  if (blocks.length === 0) return null;
+type TableBlock = Extract<ArchitectureBlock, { kind: "table" }>;
+type FlowBlock = Extract<ArchitectureBlock, { kind: "flow" }>;
+
+// 표는 상자 없이 먹색 머리줄과 옅은 행 구분선만 둔다
+function LightTable({ block }: { block: TableBlock }) {
+  return (
+    <div className="mt-5 overflow-x-auto">
+      <table className="w-full border-collapse text-left text-[15px] leading-[1.6] tabular-nums">
+        <thead>
+          <tr className="border-b border-[#1F2024]">
+            {block.columns.map((column) => (
+              <th
+                key={column}
+                scope="col"
+                className="py-2.5 pr-5 text-[13.5px] font-semibold whitespace-nowrap text-[#6B6762] last:pr-0"
+              >
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, rowIndex) => (
+            <tr key={`${block.title}-${rowIndex}`} className="border-b border-[#DDD3C6] align-top">
+              {row.map((cell, cellIndex) =>
+                cellIndex === 0 ? (
+                  <th
+                    key={cellIndex}
+                    scope="row"
+                    className="py-3.5 pr-5 font-semibold text-pretty text-[#1F2024] sm:min-w-[9.5rem]"
+                  >
+                    {joinMiddleDots(cell)}
+                  </th>
+                ) : (
+                  <td key={cellIndex} className="py-3.5 pr-5 text-pretty text-[#45423E] last:pr-0">
+                    {joinMiddleDots(cell)}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// 흐름은 실제 순서가 있으므로 큰 단계 번호를 프로젝트 색 선으로 잇는다. 좁은 화면에서는 세로로 내려간다
+function StepTrack({ block, trackColor }: { block: FlowBlock; trackColor: string }) {
+  const columns = Math.min(block.steps.length, 4);
+  const mdColumns = ["md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4"][columns - 1];
 
   return (
-    <section
-      id="architecture"
-      aria-labelledby="architecture-heading"
-      className="scroll-mt-16 border-t border-[#EAE3D8] bg-[#F4EFE8] py-14 sm:py-16"
-    >
-      <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-6">
-        <header className="max-w-[60ch]">
-          <h2
-            id="architecture-heading"
-            className="text-[26px] leading-[1.25] font-bold tracking-[-0.025em] text-[#2458D3] sm:text-[30px]"
-          >
-            구조와 동작 흐름
-          </h2>
-          <p className="mt-2 break-keep text-[15px] leading-[1.6] text-[#5A5753]">
-            데이터 저장 기준, 시스템 구성 요소, 핵심 요청의 처리 순서를 정리했습니다.
-          </p>
-          <div className="mt-4 h-[2px] w-10 bg-[#1F2024]" aria-hidden="true" />
-        </header>
-
-        <div className="mt-10 space-y-10">
-          {blocks.map((block) => (
-            <div key={block.title} className="space-y-4">
-              <div>
-                <h3 className="break-keep text-[19px] leading-[1.35] font-bold tracking-[-0.02em] text-[#1F2024] sm:text-[20px]">
-                  {block.title}
-                </h3>
-                {block.summary && (
-                  <p className="mt-1.5 max-w-[64ch] break-keep text-[15px] leading-[1.6] text-[#45423E]">
-                    {block.summary}
-                  </p>
-                )}
-              </div>
-
-              {block.kind === "table" ? (
-                <div className="overflow-x-auto rounded-[16px] border border-[#E4DCD1] bg-white shadow-[0_1px_8px_rgba(31,32,36,0.03)]">
-                  <table className="w-full border-collapse text-left text-[14.5px] tabular-nums">
-                    <thead>
-                      <tr className="border-b border-[#E6DFD5] bg-[#FAF7F2]">
-                        {block.columns.map((column, colIndex) => (
-                          <th
-                            key={column}
-                            scope="col"
-                            className={`px-4 py-3 text-[13px] font-bold text-[#2458D3] sm:px-5 ${
-                              colIndex === 0 ? "sm:whitespace-nowrap" : ""
-                            }`}
-                          >
-                            {column}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#EFE9E0]">
-                      {block.rows.map((row, rowIndex) => (
-                        <tr key={`${block.title}-${rowIndex}`} className="align-top">
-                          {row.map((cell, cellIndex) =>
-                            cellIndex === 0 ? (
-                              <th
-                                key={`${rowIndex}-${cellIndex}`}
-                                scope="row"
-                                className="break-keep px-4 py-3.5 font-semibold text-[#1F2024] sm:px-5 sm:whitespace-nowrap"
-                              >
-                                {cell}
-                              </th>
-                            ) : (
-                              <td
-                                key={`${rowIndex}-${cellIndex}`}
-                                className="break-keep px-4 py-3.5 leading-[1.6] text-[#3D3A37] sm:px-5"
-                              >
-                                {cell}
-                              </td>
-                            ),
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <ol className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-                  {block.steps.map((step, stepIndex) => {
-                    const isLast = stepIndex === block.steps.length - 1;
-                    return (
-                      <li
-                        key={step.title}
-                        className="relative flex flex-col rounded-[16px] border border-[#E4DCD1] bg-white p-5 shadow-[0_1px_8px_rgba(31,32,36,0.03)]"
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EBF2FF] text-[13px] font-bold text-[#2458D3] tabular-nums">
-                            {stepIndex + 1}
-                          </span>
-                          <h4 className="break-keep text-[15.5px] font-bold text-[#1F2024]">{step.title}</h4>
-                        </div>
-                        {step.body && (
-                          <p className="mt-3 break-keep text-[14.5px] leading-[1.62] text-[#45423E]">{step.body}</p>
-                        )}
-                        {!isLast && (
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none hidden md:inline-flex md:absolute md:top-1/2 md:-right-[18px] md:z-10 md:h-7 md:w-7 md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border md:border-[#E4DCD1] md:bg-[#FCFAF7] md:text-[#2458D3]"
-                          >
-                            <ArrowRightIcon className="h-3.5 w-3.5" />
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-
-              {block.note && (
-                <p className="break-keep text-[13.5px] leading-[1.55] text-[#5A5753] tabular-nums">
-                  {block.note}
-                </p>
+    <ol className={`mt-6 grid grid-cols-1 md:gap-x-6 ${mdColumns}`}>
+      {block.steps.map((step, index) => {
+        const isLast = index === block.steps.length - 1;
+        return (
+          <li key={step.title} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 md:block">
+            <div className="flex flex-col items-center md:flex-row md:items-center md:gap-4">
+              <span className="text-[34px] leading-none font-extrabold tracking-[-0.04em] text-[#1F2024] tabular-nums md:text-[40px]">
+                {index + 1}
+              </span>
+              {!isLast && (
+                <span
+                  aria-hidden="true"
+                  className="mt-3 mb-1 w-0.5 flex-1 rounded-full md:mt-0 md:mb-0 md:h-0.5 md:w-auto"
+                  style={{ backgroundColor: trackColor }}
+                />
               )}
             </div>
-          ))}
-        </div>
+            <div className={`pt-1 md:pt-0 ${isLast ? "" : "pb-7 md:pb-0"}`}>
+              <h4 className="text-[17px] leading-[1.4] font-bold tracking-[-0.015em] text-[#1F2024] md:mt-4">
+                {step.title}
+              </h4>
+              {step.body && (
+                <p className="mt-1.5 text-[15px] leading-[1.65] text-pretty text-[#45423E] tabular-nums">{joinMiddleDots(step.body)}</p>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export function ProjectArchitectureSection({ slug, blocks }: ProjectArchitectureSectionProps) {
+  if (blocks.length === 0) return null;
+  const trackColor = projectTints[slug].from;
+
+  return (
+    <DetailSection
+      id="architecture"
+      title="구조와 흐름"
+      description="데이터를 어디에 두고, 요청을 어떤 순서로 처리하는지 정리했습니다."
+      tone="linen"
+    >
+      <div className="space-y-16">
+        {blocks.map((block) => (
+          <div key={block.title}>
+            <h3 className="text-[20px] leading-[1.35] font-bold tracking-[-0.02em] text-balance text-[#1F2024] sm:text-[21px]">
+              {block.title}
+            </h3>
+            {block.summary && (
+              <p className="mt-2 max-w-[40rem] text-[15.5px] leading-[1.65] text-pretty text-[#45423E]">{block.summary}</p>
+            )}
+            {block.kind === "table" ? <LightTable block={block} /> : <StepTrack block={block} trackColor={trackColor} />}
+            {block.note && (
+              <p className="mt-4 max-w-[40rem] text-[13.5px] leading-[1.6] text-pretty text-[#6B6762] tabular-nums">
+                {joinMiddleDots(block.note)}
+              </p>
+            )}
+          </div>
+        ))}
       </div>
-    </section>
+    </DetailSection>
   );
 }
