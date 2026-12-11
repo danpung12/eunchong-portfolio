@@ -100,7 +100,12 @@ export function ProjectScreens({ slug, projectTitle, screens }: ProjectScreensPr
           />
           <div aria-hidden="true" className="absolute -top-1/3 -right-1/4 size-[70%] rounded-full bg-white/25 blur-3xl" />
 
-          <div className="relative grid grid-cols-1 gap-x-10 gap-y-9 md:grid-cols-[minmax(0,1fr)_auto] md:items-end lg:gap-x-14">
+          {/* 데스크톱 화면이 여러 장이면 모바일 화면을 세로 가운데에 두어 한쪽이 비어 보이지 않게 한다 */}
+          <div
+            className={`relative grid grid-cols-1 gap-x-10 gap-y-9 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14 ${
+              desktopScreens.length > 1 ? "md:items-center" : "md:items-end"
+            }`}
+          >
             {desktopScreens.length > 0 && (
               <div className="min-w-0 space-y-9">
                 {desktopScreens.map(({ screen, index }) => (
