@@ -27,12 +27,24 @@ function ZoomHint({ compact = false }: { compact?: boolean }) {
   );
 }
 
+// 캡션은 "제목 · 설명 · 설명" 형식이다. 제목은 시연 데이터 표시와 한 줄에, 설명은 다음 줄에 둔다.
+// 낱말 중간에서 끊기지 않게 keep-all을 쓰고, 가운뎃점 앞은 줄바꿈 없는 공백으로 이어 점이 줄 맨 앞에 오지 않게 한다
 function Caption({ screen }: { screen: ScreenImage }) {
   if (!screen.caption && !screen.isDemoData) return null;
+  const [title, ...details] = (screen.caption ?? "").split(" · ");
   return (
-    <figcaption className="mt-3 text-[13.5px] leading-[1.5] font-medium text-pretty text-[#1F2024]">
-      {screen.isDemoData && <span className="font-bold">시연 데이터 </span>}
-      {screen.caption}
+    <figcaption className="mt-3 text-[13.5px] leading-[1.55] break-keep text-[#1F2024]">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {screen.isDemoData && (
+          <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11.5px] font-semibold text-[#3B3A38] ring-1 ring-black/5">
+            시연 데이터
+          </span>
+        )}
+        {title && <span className="font-semibold">{title}</span>}
+      </span>
+      {details.length > 0 && (
+        <span className="mt-1 block text-pretty text-[#3B3A38]">{details.join(" · ")}</span>
+      )}
     </figcaption>
   );
 }
