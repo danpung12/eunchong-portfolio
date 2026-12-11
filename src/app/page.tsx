@@ -35,7 +35,7 @@ function LeadLineWithHighlight({ line, phrase }: { line: string; phrase: string 
   return (
     <>
       {before}
-      <mark className="mark-highlight">{phrase}</mark>
+      <mark className="mark-highlight whitespace-nowrap">{phrase}</mark>
       {after}
     </>
   );
@@ -44,9 +44,36 @@ function LeadLineWithHighlight({ line, phrase }: { line: string; phrase: string 
 export default function Home() {
   const projects = getProjects();
   const primaryEducation = profile.education[0];
-  const primaryCert = profile.certifications[0];
   const primaryPatent = profile.patents[0];
   const pickon = projects.find((project) => project.slug === "pickon");
+
+  // 프로필 아래 요약 타일. 문구는 은총님 확정안(2026-12-11), 근거는 src/data의 사실만 쓴다
+  const summaryTiles = [
+    {
+      value: `1인 ${projects.length}개`,
+      label: "기획·개발·직접 배포",
+      note: projects.map((project) => project.title).join(" · "),
+    },
+    {
+      value: "웹 · 앱 출시",
+      label: "WithArt 1인 출시 · 특허 출원",
+      note: `Google Play 심사 출시 · 통신판매업 신고 · 출원 ${primaryPatent.number}`,
+    },
+    {
+      value: "Next.js · NestJS",
+      label: "프론트·백엔드 풀스택 구현",
+      note: "LeeSNS ID 단위 캐시·Zustand 상태 분리 · 실시간/결제 API",
+    },
+    ...(pickon
+      ? [
+          {
+            value: pickon.cardEvidence.highlight,
+            label: "PickOn 최대 관측 방 복구",
+            note: pickon.cardEvidence.caveat,
+          },
+        ]
+      : []),
+  ];
   const githubLink = profile.links.find((link) => link.type === "github");
   const blogLink = profile.links.find((link) => link.type === "blog");
 
@@ -173,58 +200,34 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 히어로 하단 사실 기반 요약 타일 4칸 (모든 수치는 측정 범위와 함께 표시) */}
-            <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]">
-                <div>
-                  <p className="text-[21px] font-extrabold tracking-[-0.02em] text-[#2458D3] tabular-nums">
-                    {projects.length}개
-                  </p>
-                  <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">직접 배포한 프로젝트</p>
-                </div>
-                <p className="mt-1.5 text-[12.5px] text-[#6B6762]">
-                  {projects.map((p) => p.title).join(" · ")}
-                </p>
-              </div>
-
-              {pickon && (
-                <div className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]">
+            {/* 히어로 하단 요약 타일 4칸: 1인 완주, 출시·특허, 풀스택, 성능 근거(수치는 측정 범위와 함께) */}
+            <ul className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {summaryTiles.map((tile) => (
+                <li
+                  key={tile.label}
+                  className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]"
+                >
                   <div>
                     <p className="text-[21px] font-extrabold tracking-[-0.02em] text-[#2458D3] tabular-nums">
-                      {pickon.cardEvidence.highlight}
+                      {tile.value}
                     </p>
-                    <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">PickOn 최대 관측 방 복구</p>
+                    <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">{tile.label}</p>
                   </div>
-                  <p className="mt-1.5 break-keep text-[12px] leading-[1.45] text-[#6B6762]">
-                    {pickon.cardEvidence.caveat}
+                  <p className="mt-1.5 break-keep text-[12px] leading-[1.45] text-[#6B6762] tabular-nums">
+                    {/* 출원번호처럼 하이픈이 든 값은 중간에서 끊기지 않게 한 덩어리로 묶는다 */}
+                    {tile.note.split(/(\S*\d-\d\S*)/).map((part, index) =>
+                      index % 2 === 1 ? (
+                        <span key={part} className="whitespace-nowrap">
+                          {part}
+                        </span>
+                      ) : (
+                        part
+                      ),
+                    )}
                   </p>
-                </div>
-              )}
-
-              {primaryPatent && (
-                <div className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]">
-                  <div>
-                    <p className="text-[21px] font-extrabold tracking-[-0.02em] text-[#2458D3] tabular-nums">
-                      {primaryPatent.status} {profile.patents.length}건
-                    </p>
-                    <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">WithArt 전시 매칭 특허</p>
-                  </div>
-                  <p className="mt-1.5 text-[12.5px] text-[#6B6762] tabular-nums">{primaryPatent.number}</p>
-                </div>
-              )}
-
-              {primaryCert && (
-                <div className="flex flex-col justify-between rounded-[14px] border border-[#EAE3D8] bg-white px-5 py-4 shadow-[0_1px_6px_rgba(31,32,36,0.03)]">
-                  <div>
-                    <p className="text-[21px] font-extrabold tracking-[-0.02em] text-[#2458D3]">
-                      {primaryCert.name}
-                    </p>
-                    <p className="mt-1 text-[13.5px] font-semibold text-[#1F2024]">자격 취득</p>
-                  </div>
-                  <p className="mt-1.5 text-[12.5px] text-[#6B6762] tabular-nums">{primaryCert.acquiredAt} 취득</p>
-                </div>
-              )}
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
