@@ -47,29 +47,30 @@ export default function Home() {
   const primaryPatent = profile.patents[0];
   const pickon = projects.find((project) => project.slug === "pickon");
 
-  // 프로필 아래 요약 타일. 문구는 은총님 확정안(2026-12-11), 근거는 src/data의 사실만 쓴다
+  // 프로필 아래 요약 타일. 큰 글자는 역량, 제목·근거는 src/data의 사실만 쓴다(은총님 확정안 2026-12-11)
   const summaryTiles = [
     {
-      value: `1인 ${projects.length}개`,
-      label: "기획·개발·직접 배포",
+      value: "기획부터 출시까지",
+      label: "기획·개발·배포 전 과정 수행",
       note: projects.map((project) => project.title).join(" · "),
     },
     {
       value: "웹 · 앱 출시",
-      label: "WithArt 1인 출시 · 특허 출원",
+      label: "WithArt 출시 · 특허 출원",
       note: `Google Play 심사 출시 · 통신판매업 신고 · 출원 ${primaryPatent.number}`,
     },
     {
-      value: "Next.js · NestJS",
-      label: "프론트·백엔드 풀스택 구현",
+      value: "프론트·백엔드 풀스택",
+      label: "Next.js · NestJS 구현",
       note: "LeeSNS ID 단위 캐시·Zustand 상태 분리 · 실시간/결제 API",
     },
     ...(pickon
       ? [
           {
-            value: pickon.cardEvidence.highlight,
-            label: "PickOn 최대 관측 방 복구",
-            note: pickon.cardEvidence.caveat,
+            // 측정 조건이 "부하 테스트 아님"이므로 "테스트"가 아니라 측정·모니터링으로 쓴다
+            value: "성능 측정·모니터링",
+            label: `PickOn 방 복구 ${pickon.cardEvidence.highlight}`,
+            note: `OpenTelemetry 구간 계측 · ${pickon.cardEvidence.caveat}`,
           },
         ]
       : []),
@@ -200,7 +201,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 히어로 하단 요약 타일 4칸: 1인 완주, 출시·특허, 풀스택, 성능 근거(수치는 측정 범위와 함께) */}
+            {/* 히어로 하단 요약 타일 4칸: 전 과정 수행, 출시·특허, 풀스택, 성능 근거(수치는 측정 범위와 함께) */}
             <ul className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               {summaryTiles.map((tile) => (
                 <li
@@ -221,7 +222,8 @@ export default function Home() {
                           {part}
                         </span>
                       ) : (
-                        part
+                        // 가운뎃점이 줄 첫머리로 넘어가지 않게 앞 단어와 붙인다
+                        part.replaceAll(" · ", " · ")
                       ),
                     )}
                   </p>
