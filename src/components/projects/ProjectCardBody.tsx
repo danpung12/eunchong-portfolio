@@ -1,0 +1,112 @@
+import Link from "next/link";
+import type { Project } from "@/data/types";
+
+interface ProjectCardBodyProps {
+  project: Project;
+  /** featured: 대표 가로 카드(큰 제목, 기술 전체), grid: 2열 카드(기술은 앞의 몇 개 + 나머지 개수) */
+  size: "featured" | "grid";
+}
+
+// 2열 카드에서 칩으로 보여 줄 기술 수. 나머지는 "+N"으로 줄인다
+const GRID_STACK_LIMIT = 5;
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5"
+    >
+      <path
+        d="M3 8h9.5M8.5 4l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// 배지 → 제목 → 한 줄 소개 → 직접 담당 → 핵심 근거(형광펜 + 측정 범위) → 기간 → 기술 칩 → 자세히 보기
+export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
+  const isFeatured = size === "featured";
+  const visibleStack = isFeatured ? project.stack : project.stack.slice(0, GRID_STACK_LIMIT);
+  const hiddenStack = project.stack.slice(visibleStack.length);
+  const { lead, highlight, tail, caveat } = project.cardEvidence;
+
+  return (
+    <>
+      {project.category && (
+        <p>
+          <span className="inline-flex rounded-md bg-[#EBF2FF] px-2 py-0.5 text-[12px] font-semibold text-[#2458D3]">
+            {project.category}
+          </span>
+        </p>
+      )}
+
+      <h3
+        className={
+          isFeatured
+            ? "mt-3 text-[28px] leading-[1.2] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[32px]"
+            : "mt-3 text-[22px] leading-[1.25] font-bold tracking-[-0.025em] text-[#1F2024] sm:text-[24px]"
+        }
+      >
+        {project.title}
+      </h3>
+
+      <p className="mt-2 break-keep text-pretty text-[15px] leading-[1.6] font-medium text-[#5A5753]">{project.oneLiner}</p>
+
+      <dl className="mt-4 space-y-3 text-[14px] leading-[1.65]">
+        <div>
+          <dt className="mr-2 inline font-semibold text-[#1F2024]">직접 담당</dt>
+          <dd className="inline break-keep text-[#3D3A37]">{project.directScope}</dd>
+        </div>
+        <div>
+          <dt className="mr-2 inline font-semibold text-[#1F2024]">핵심 근거</dt>
+          <dd className="inline break-keep text-[#45423E] tabular-nums">
+            {lead}
+            <strong className="mark-highlight">{highlight}</strong>
+            {tail ?? ""}
+          </dd>
+          {/* 수치·결과 옆에는 측정 범위를 반드시 함께 보여 준다 */}
+          <dd className="mt-1 break-keep text-[12.5px] leading-[1.5] text-[#6B6762] tabular-nums">{caveat}</dd>
+        </div>
+      </dl>
+
+      <p className="mt-4 text-[14px] font-semibold text-[#1F2024] tabular-nums">{project.period}</p>
+
+      <div className={isFeatured ? "mt-5" : "mt-auto pt-5"}>
+        <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} 사용 기술`}>
+          {visibleStack.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-full border border-[#E4DCD1] bg-[#FCFAF7] px-2.5 py-0.5 text-[12.5px] font-medium text-[#4D4A46]"
+            >
+              {tech}
+            </li>
+          ))}
+          {hiddenStack.length > 0 && (
+            <li className="rounded-full border border-[#E4DCD1] bg-[#FCFAF7] px-2.5 py-0.5 text-[12.5px] font-medium text-[#4D4A46] tabular-nums">
+              <span aria-hidden="true">+{hiddenStack.length}</span>
+              <span className="sr-only">
+                외 {hiddenStack.length}개: {hiddenStack.join(", ")}
+              </span>
+            </li>
+          )}
+        </ul>
+
+        {/* 카드 전체를 누를 수 있게 이 링크 하나에 ::after 오버레이를 깐다. 카드 안 링크는 이것 하나다 */}
+        <Link
+          href={`/projects/${project.slug}`}
+          className="mt-5 inline-flex items-center gap-1 text-[14px] font-semibold text-[#2458D3] underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+        >
+          <span className="sr-only">{project.title} </span>
+          자세히 보기
+          <ArrowRightIcon />
+        </Link>
+      </div>
+    </>
+  );
+}
