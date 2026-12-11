@@ -133,13 +133,15 @@ export interface ProjectCase {
  * 프로젝트 한 개의 전체 콘텐츠(홈 카드와 상세 페이지 공용)
  *
  * - slug: 상세 주소와 색 면 식별자
- * - title, oneLiner: 프로젝트 이름과 한 줄 설명
+ * - title: 프로젝트 이름
+ * - oneLiner: 무엇을 하는 서비스인지 한 줄로. 상세 상단의 큰 제목이자 홈 카드·다음 프로젝트 안내의 설명
+ * - intro: 상세 상단 큰 제목 아래 작은 설명. 어떻게 쓰는지와 주요 기능을 1~2문장으로
  * - category: 분류 라벨(예: "개인 프로젝트"). 확정되지 않았으면 비워 둔다
  * - period: 기간 라벨
  * - directScope: 직접 담당한 범위
  * - stack: 대표 기술(카드·상세 메타 정보)
  * - cardEvidence: 홈 카드의 대표 근거
- * - heroEvidence: 상세 상단의 대표 결과
+ * - keyPointLabel: 상세 상단 명세에서 cardEvidence를 보여 줄 줄의 이름(예: "핵심 성과")
  * - features: 핵심 기능
  * - links: 상단 링크 버튼(없는 링크는 넣지 않는다)
  * - cover: 홈 카드 캡처. 없으면 색 면 위에 프로젝트 이름만 보여 준다
@@ -154,12 +156,13 @@ export interface Project {
   slug: ProjectSlug;
   title: string;
   oneLiner: string;
+  intro: string;
   category?: string;
   period: string;
   directScope: string;
   stack: string[];
   cardEvidence: Evidence;
-  heroEvidence: Evidence;
+  keyPointLabel: string;
   features: Step[];
   links: ExternalLink[];
   cover?: ScreenImage;

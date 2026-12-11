@@ -20,9 +20,18 @@ function isPrimaryLink(link: ExternalLink, index: number): boolean {
   return index === 0 && (link.type === "service" || link.type === "app");
 }
 
-// 상단: 목록 복귀와 구역 바로가기 → 아이콘·제목 → 한 줄 소개 → 대표 결과 문장(형광펜 1곳 + 측정 범위) + 링크 | 명세 목록
+// 상단: 목록 복귀와 구역 바로가기 → [아이콘·이름 → 무엇인지(큰 제목) → 어떻게 쓰는지(작은 설명) → 링크] | [핵심 성과·명세 목록]
+// 처음 들어왔을 때 어떤 프로젝트인지가 먼저 보이도록 성과는 명세 한 줄로만 두고, 자세한 내용은 아래 사례로 보낸다
 export function ProjectHero({ project, jumpItems }: ProjectHeroProps) {
-  const { lead, highlight, tail, caveat } = project.heroEvidence;
+  const { lead, highlight, tail, caveat } = project.cardEvidence;
+  const hasCases = project.cases.length > 0;
+  const keyPointText = (
+    <>
+      {joinMiddleDots(lead)}
+      <strong className="mark-highlight font-bold">{joinMiddleDots(highlight)}</strong>
+      {joinMiddleDots(tail ?? "")}
+    </>
+  );
   const linkNotes = project.links.filter((link): link is ExternalLink & { note: string } => Boolean(link.note));
 
   const specRows = [
@@ -61,30 +70,24 @@ export function ProjectHero({ project, jumpItems }: ProjectHeroProps) {
           )}
         </div>
 
-        <h1
-          id="project-title"
-          className="mt-10 flex items-center gap-3.5 text-[clamp(2.25rem,1.55rem+2.4vw,3.25rem)] leading-[1.1] font-extrabold tracking-[-0.035em] text-[#1F2024] sm:mt-14 sm:gap-4"
-        >
-          <DetailProjectIcon slug={project.slug} size="hero" />
-          {project.title}
-        </h1>
-        <p className="mt-4 max-w-[36rem] text-[18px] leading-[1.55] font-medium text-pretty text-[#5A5753] sm:text-[20px]">
-          {project.oneLiner}
-        </p>
-
-        <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-12 sm:mt-12 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-10 sm:mt-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            {/* 대표 결과는 상자 없이 문장 자체를 크게 둔다. 형광펜은 이 페이지에서 여기 한 곳뿐이다 */}
-            <p className="text-[21px] leading-[1.55] font-medium tracking-[-0.022em] text-pretty text-[#3D3A37] tabular-nums sm:text-[25px] lg:text-[27px]">
-              {joinMiddleDots(lead)}
-              <strong className="mark-highlight">{joinMiddleDots(highlight)}</strong>
-              {joinMiddleDots(tail ?? "")}
+            {/* 이름은 작게, 무엇을 하는 서비스인지는 크게. 둘 다 h1에 넣어 화면 낭독기에도 이름과 설명이 함께 읽힌다 */}
+            <h1 id="project-title" className="text-[#1F2024]">
+              <span className="flex items-center gap-2.5 text-[20px] leading-[1.2] font-bold tracking-[-0.02em] sm:gap-3 sm:text-[22px]">
+                <DetailProjectIcon slug={project.slug} size="hero" />
+                {project.title}
+              </span>
+              <span className="mt-5 block max-w-[17em] text-[clamp(1.875rem,1.3rem+2vw,2.75rem)] leading-[1.25] font-extrabold tracking-[-0.035em] text-balance sm:mt-6">
+                {project.oneLiner}
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[34rem] text-[17px] leading-[1.7] font-medium text-pretty text-[#5A5753] sm:text-[18px]">
+              {joinMiddleDots(project.intro)}
             </p>
-            {/* 수치·결과 바로 아래에 측정 조건을 붙인다 */}
-            <p className="mt-3.5 text-[14px] leading-[1.6] text-pretty text-[#6B6762] tabular-nums">{joinMiddleDots(caveat)}</p>
 
             {project.links.length > 0 && (
-              <ul className="mt-9 flex flex-wrap items-center gap-2.5">
+              <ul className="mt-8 flex flex-wrap items-center gap-2.5">
                 {project.links.map((link, index) => (
                   <li key={link.url}>
                     <a
@@ -114,9 +117,26 @@ export function ProjectHero({ project, jumpItems }: ProjectHeroProps) {
           </div>
 
           {/* 명세: 먹색 윗선에서 시작하는 정의 목록. 상자로 감싸지 않는다 */}
-          <dl className="border-t border-[#1F2024] lg:col-span-5 lg:mt-2">
+          <dl className="border-t border-[#1F2024] lg:col-span-5 lg:mt-1">
+            {/* 대표 성과는 한 줄만. 누르면 아래 '문제 해결과 구현'으로 내려간다. 측정 조건(caveat)을 바로 아래 붙인다 */}
+            <div className="grid grid-cols-[72px_1fr] gap-4 border-b border-[#E4DCD1] py-3.5">
+              <dt className="text-[14px] leading-[1.6] font-medium text-[#6B6762]">{project.keyPointLabel}</dt>
+              <dd className="tabular-nums">
+                {hasCases ? (
+                  <a
+                    href="#cases"
+                    className="rounded-sm text-[15px] leading-[1.6] font-medium text-pretty text-[#1F2024] underline decoration-[#BDB1A1] underline-offset-[5px] transition-colors hover:decoration-[#1F2024]"
+                  >
+                    {keyPointText}
+                  </a>
+                ) : (
+                  <p className="text-[15px] leading-[1.6] font-medium text-pretty text-[#1F2024]">{keyPointText}</p>
+                )}
+                <p className="mt-1 text-[13px] leading-[1.55] text-pretty text-[#6B6762]">{joinMiddleDots(caveat)}</p>
+              </dd>
+            </div>
             {specRows.map((row) => (
-              <div key={row.label} className="grid grid-cols-[64px_1fr] gap-4 border-b border-[#E4DCD1] py-3.5">
+              <div key={row.label} className="grid grid-cols-[72px_1fr] gap-4 border-b border-[#E4DCD1] py-3.5">
                 <dt className="text-[14px] leading-[1.6] font-medium text-[#6B6762]">{row.label}</dt>
                 <dd className="text-[15px] leading-[1.6] font-medium text-pretty text-[#1F2024] tabular-nums">
                   {joinMiddleDots(row.value)}
@@ -124,7 +144,7 @@ export function ProjectHero({ project, jumpItems }: ProjectHeroProps) {
               </div>
             ))}
             {project.stack.length > 0 && (
-              <div className="grid grid-cols-[64px_1fr] gap-4 border-b border-[#E4DCD1] py-3.5">
+              <div className="grid grid-cols-[72px_1fr] gap-4 border-b border-[#E4DCD1] py-3.5">
                 <dt className="text-[14px] leading-[1.6] font-medium text-[#6B6762]">기술</dt>
                 <dd>
                   <ul className="flex flex-wrap gap-x-3.5 gap-y-0.5 text-[15px] leading-[1.6] font-medium text-[#1F2024]">

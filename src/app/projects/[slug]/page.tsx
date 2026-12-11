@@ -33,14 +33,14 @@ export async function generateMetadata(
   const resolved = await parent;
   return {
     title,
-    description: project.oneLiner,
+    description: project.intro,
     openGraph: {
       title,
-      description: project.oneLiner,
+      description: project.intro,
       url: `/projects/${project.slug}`,
       images: resolved.openGraph?.images,
     },
-    twitter: { card: "summary_large_image", title, description: project.oneLiner, images: resolved.twitter?.images },
+    twitter: { card: "summary_large_image", title, description: project.intro, images: resolved.twitter?.images },
   };
 }
 
