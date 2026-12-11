@@ -187,11 +187,13 @@ export interface SkillGroup {
  * - school: 학교 이름
  * - major: 전공
  * - period: 재학 기간 라벨(예: "2019.03 ~ 2026.02")
+ * - status: 학적 상태(예: "졸업"). 있으면 기간 끝 날짜 옆에 붙인다
  */
 export interface Education {
   school: string;
   major: string;
   period: string;
+  status?: string;
 }
 
 /**

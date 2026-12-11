@@ -145,7 +145,7 @@ export function CredentialsGrid({ education, certifications, patents, aiUsage }:
                   <li key={`${edu.school}-${edu.period}`}>
                     <p className="text-[19px] font-bold tracking-[-0.02em] text-[#1F2024]">{edu.school}</p>
                     <p className="mt-0.5 text-[15px] font-medium text-[#3D3A37]">{edu.major}</p>
-                    <div className="mt-4" aria-label={`재학 기간 ${edu.period}`} role="img">
+                    <div className="mt-4" aria-label={`재학 기간 ${edu.period}${edu.status ? `, ${edu.status}` : ""}`} role="img">
                       <div className="relative h-1.5 rounded-full bg-[#E9E1D6]">
                         <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#9DB6EE] to-[#2458D3]" />
                         <span className="absolute top-1/2 left-0 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-[#9DB6EE] bg-white" />
@@ -153,7 +153,7 @@ export function CredentialsGrid({ education, certifications, patents, aiUsage }:
                       </div>
                       <div className="mt-2 flex justify-between text-[13px] text-[#6B6762] tabular-nums" aria-hidden="true">
                         <span>{start}</span>
-                        <span className="font-semibold text-[#1F2024]">{end}</span>
+                        <span className="font-semibold text-[#1F2024]">{edu.status ? `${end} ${edu.status}` : end}</span>
                       </div>
                     </div>
                   </li>
