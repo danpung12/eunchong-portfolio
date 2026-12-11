@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { CredentialsGrid } from "@/components/credentials/CredentialsGrid";
 import { EducationMascotIcon, ProfileMascotIllustration } from "@/components/MascotIllustrations";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -228,7 +228,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 2. 학력 · 자격 · 특허: 이도희 사이트의 따뜻하고 열린 2×2 타이포 그리드 */}
+        {/* 2. 학력 · 자격 · 특허: 넓은 특허 카드 + 학력·자격 카드, AI 활용은 아래 메모 */}
         <section
           id="education"
           aria-labelledby="education-heading"
@@ -247,76 +247,12 @@ export default function Home() {
               </div>
             </header>
 
-            <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-11 md:grid-cols-2">
-              {/* 학력 (Education[]) */}
-              <div>
-                <h3 className="text-[14px] font-bold text-[#2458D3]">학력</h3>
-                <ul className="mt-3.5 space-y-5">
-                  {profile.education.map((edu) => (
-                    <li key={`${edu.school}-${edu.period}`}>
-                      <p className="text-[19px] font-bold tracking-[-0.02em] text-[#1F2024]">{edu.school}</p>
-                      <p className="mt-1 text-[15px] font-medium text-[#3D3A37]">{edu.major}</p>
-                      <p className="mt-0.5 text-[14px] text-[#6B6762] tabular-nums">{edu.period}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* 특허 (Patent[]) */}
-              <div>
-                <h3 className="text-[14px] font-bold text-[#2458D3]">특허</h3>
-                <ul className="mt-3.5 space-y-4">
-                  {profile.patents.map((patent) => (
-                    <li key={patent.number} className="flex items-start gap-2.5">
-                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B2B26]" aria-hidden="true" />
-                      <div>
-                        <p className="break-keep text-[16px] leading-[1.55] font-semibold text-[#1F2024]">
-                          {patent.title}
-                        </p>
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[13.5px] text-[#5A5753]">
-                          <span className="tabular-nums">출원번호 {patent.number}</span>
-                          <span className="rounded-md bg-[#FBECE0] px-2 py-0.5 text-[12px] font-semibold text-[#7A4424]">
-                            {patent.status}
-                          </span>
-                          {patent.project && (
-                            <Link
-                              href={`/projects/${patent.project}`}
-                              className="font-semibold text-[#2458D3] underline-offset-4 hover:underline"
-                            >
-                              관련 프로젝트 보기
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* 자격 (Certification[]) */}
-              <div className="border-t border-[#EFE9E0] pt-8">
-                <h3 className="text-[14px] font-bold text-[#2458D3]">자격</h3>
-                <ul className="mt-3.5 space-y-2.5 text-[15.5px] text-[#1F2024]">
-                  {profile.certifications.map((cert) => (
-                    <li key={`${cert.name}-${cert.acquiredAt}`} className="flex items-baseline gap-2.5">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B2B26]" aria-hidden="true" />
-                      <span className="font-medium tabular-nums">
-                        {cert.name}{" "}
-                        <span className="font-normal text-[#5A5753]">({cert.acquiredAt})</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* AI 활용 범위 (사실 공개 문구) */}
-              <div className="border-t border-[#EFE9E0] pt-8">
-                <h3 className="text-[14px] font-bold text-[#2458D3]">AI 활용 범위</h3>
-                <p className="mt-3.5 max-w-[48ch] break-keep text-[15px] leading-[1.65] text-[#45423E]">
-                  {profile.aiUsage}
-                </p>
-              </div>
-            </div>
+            <CredentialsGrid
+              education={profile.education}
+              certifications={profile.certifications}
+              patents={profile.patents}
+              aiUsage={profile.aiUsage}
+            />
           </div>
         </section>
 
