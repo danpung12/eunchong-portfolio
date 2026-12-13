@@ -10,7 +10,7 @@ const pickon: Project = {
   intro:
     "친구들과 같이 마음에 드는 후보에 투표하고, 채팅하며 우승자를 가립니다. 중간에 다시 접속해도 진행 중인 정보가 이어집니다.",
   category: "개인 프로젝트",
-  period: "2026.05 ~ 진행 중",
+  period: "2026.05 ~ 2026.10",
   directScope: "백엔드 설계·개발·배포",
   stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry", "Oracle Cloud"],
   cardEvidence: {
@@ -165,8 +165,9 @@ const withart: Project = {
   intro:
     "사장님은 가게의 빈 공간을 소개하고, 작가는 날짜를 골라 작품을 예약·결제합니다.",
   category: "개인 프로젝트",
-  period: "2025.09 ~ 진행 중",
-  directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~)",
+  // 좁은 화면에서 기간 중간에 줄이 바뀌지 않도록 \u00A0로 묶는다
+  period: "2025.09\u00A0~\u00A02026.06, 2026.10\u00A0~\u00A02026.12",
+  directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~ 2026.12)",
   stack: ["NestJS", "Prisma", "PostgreSQL", "Toss Payments"],
   cardEvidence: {
     lead: "유휴 벽면 공간 전시 매칭 시스템 ",
