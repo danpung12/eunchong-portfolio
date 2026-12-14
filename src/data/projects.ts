@@ -301,6 +301,16 @@ const withart: Project = {
       ],
     },
     {
+      // 동시 요청 테스트를 마치면 result(필요하면 metrics·scopeNote)를 추가한다. 화면은 칸 수에 맞춰 나뉜다
+      title: "동시 예약의 정원 초과 방지",
+      problem: "같은 공간의 마지막 자리에 두 예약이 동시에 들어오면 정원을 넘길 수 있었습니다.",
+      cause: "두 요청이 모두 예약이 저장되기 전의 정원을 읽어 검사를 통과할 수 있었습니다.",
+      action: "공간 행을 FOR UPDATE로 잠그고, 정원 검사와 예약 저장을 한 트랜잭션으로 묶었습니다.",
+      evidenceLinks: [
+        { type: "pr", label: "구현 PR #11", url: "https://github.com/danpung12/wallspace-server/pull/11" },
+      ],
+    },
+    {
       title: "날짜별 전시 정원 검증과 서버 기준 금액 계산",
       steps: [
         { title: "정원 검증", body: "신청 기간의 날짜마다 남은 자리를 확인합니다. 시작일·종료일을 포함하고 취소 건은 제외합니다." },
