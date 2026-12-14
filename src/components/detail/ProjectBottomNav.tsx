@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
+import { PortfolioPdfLink } from "@/components/PortfolioPdfLink";
 import type { Project, SiteProfile } from "@/data/types";
 import { DetailProjectIcon } from "./DetailProjectIcon";
 import { ArrowLeftIcon, ArrowRightIcon, ExternalArrowIcon } from "./DetailIcons";
@@ -75,7 +75,7 @@ export function ProjectBottomNav({ previousProject, nextProject, profile }: Proj
             >
               {profile.email}
             </a>
-            {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="dark" />}
+            {profile.portfolioPdf && <PortfolioPdfLink href={profile.portfolioPdf} variant="dark" />}
             {profile.links.map((link) => (
               <a
                 key={link.url}

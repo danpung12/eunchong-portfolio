@@ -238,7 +238,7 @@ export interface Patent {
  * - skills: 분야별 기술 묶음
  * - email: 공개 이메일
  * - links: GitHub·블로그 등 공통 링크
- * - resumePdf: 사이트에 걸 포트폴리오 PDF 경로(`public` 기준)
+ * - portfolioPdf: 사이트에 걸 포트폴리오 PDF 경로(`public` 기준)
  */
 export interface SiteProfile {
   name: string;
@@ -254,5 +254,5 @@ export interface SiteProfile {
   skills: SkillGroup[];
   email: string;
   links: ExternalLink[];
-  resumePdf?: string;
+  portfolioPdf?: string;
 }

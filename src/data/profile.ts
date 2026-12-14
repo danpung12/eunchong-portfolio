@@ -40,5 +40,5 @@ export const profile: SiteProfile = {
     { type: "blog", label: "Blog", url: "https://eunchong-ing.tistory.com/" },
     { type: "github", label: "GitHub", url: "https://github.com/danpung12" },
   ],
-  resumePdf: "/eunchong-portfolio.pdf",
+  portfolioPdf: "/portfolio.pdf",
 };

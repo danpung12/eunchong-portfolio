@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { CredentialsGrid } from "@/components/credentials/CredentialsGrid";
 import { EducationMascotIcon, ProfileMascotIllustration } from "@/components/MascotIllustrations";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
-import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
+import { PortfolioPdfLink } from "@/components/PortfolioPdfLink";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/projects";
@@ -184,7 +184,7 @@ export default function Home() {
                   >
                     대표 프로젝트 보기
                   </a>
-                  {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="light" />}
+                  {profile.portfolioPdf && <PortfolioPdfLink href={profile.portfolioPdf} variant="light" />}
                 </div>
 
                 {/* 김태성 프로필 하단의 Contact. / Channel. 2열 요약 */}
@@ -402,7 +402,7 @@ export default function Home() {
             >
               {profile.email}
             </a>
-            {profile.resumePdf && <ResumeDownloadLink href={profile.resumePdf} variant="dark" />}
+            {profile.portfolioPdf && <PortfolioPdfLink href={profile.portfolioPdf} variant="dark" />}
             {profile.links.map((link) => (
               <a
                 key={link.url}
