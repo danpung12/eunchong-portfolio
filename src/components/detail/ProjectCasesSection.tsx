@@ -29,7 +29,7 @@ function CaseArticle({ item, index }: { item: ProjectCase; index: number }) {
     ...(item.problem ? [{ kind: "problem" as const, label: "문제", value: item.problem }] : []),
     ...(item.cause ? [{ kind: "cause" as const, label: "원인", value: item.cause }] : []),
     ...(item.action ? [{ kind: "action" as const, label: "조치", value: item.action }] : []),
-    ...(item.result ? [{ kind: "result" as const, label: "결과", value: item.result }] : []),
+    ...(item.result ? [{ kind: "result" as const, label: item.resultLabel ?? "결과", value: item.result }] : []),
   ];
   const metrics = item.metrics ?? [];
   const steps = item.steps ?? [];

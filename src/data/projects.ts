@@ -3,6 +3,8 @@ import type { Project } from "./types";
 // 홈 카드와 상세 페이지에 쓰는 프로젝트 콘텐츠. 배열 순서가 홈 노출 순서다.
 // 수치는 측정 범위(caveat·scopeNote)와 함께 써야 하므로 문구를 바꿀 때 PROGRESS.md 4절을 같이 확인한다.
 
+const pickonConcurrencyTest = "https://github.com/danpung12/worldcup-online/blob/b1becc66a84c1d652f5aeac5436d09f15f6b7570/server/src/room/room.concurrency.spec.ts";
+
 const pickon: Project = {
   slug: "pickon",
   title: "PickOn",
@@ -12,11 +14,17 @@ const pickon: Project = {
   category: "개인 프로젝트",
   period: "2026.05 ~ 2026.10",
   directScope: "백엔드 설계·개발·배포",
-  stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry", "Oracle Cloud"],
+  stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry", "Oracle Cloud", "Jest", "Docker"],
   cardEvidence: {
     lead: "최대 관측 방 복구 시간 ",
     highlight: "1,620 → 836ms",
     caveat: "약 48% 감소 · 운영 환경 변경 후 8회 관측, 부하 테스트 아님",
+  },
+  secondaryCardEvidence: {
+    label: "동시성 검증",
+    lead: "결승 매치 중복 생성을 재현하고 ",
+    highlight: "DB 제약조건으로 해결",
+    caveat: "동시 요청 10건 · Jest, 테스트 전용 PostgreSQL 기준",
   },
   keyPointLabel: "핵심 성과",
   features: [
@@ -125,6 +133,8 @@ const pickon: Project = {
       problem: "연속 투표 시 같은 후보가 중복 진출하거나 동점 처리에서 진행이 멈췄습니다.",
       cause: "동시 요청이 같은 승자 상태를 읽고 각각 다음 처리를 시작했습니다.",
       action: "승자 확정과 통계 집계에 조건부 UPDATE를 적용했습니다.",
+      resultLabel: "검증",
+      result: "같은 경기의 승자 결정 요청 10건을 동시에 실행해 1건만 승자를 갱신하고 나머지 9건은 갱신하지 않는지 확인하는 통합 테스트를 추가했습니다.",
       steps: [
         { title: "투표 저장", body: "참가자·경기 복합 유일 키로 upsert합니다." },
         { title: "승자 결정", body: "winner_id가 비어 있을 때만 갱신하고, 이미 확정되었다면 다시 조회합니다." },
@@ -136,6 +146,21 @@ const pickon: Project = {
           label: "구현 코드 (room.service.ts)",
           url: "https://github.com/danpung12/worldcup-online/blob/main/server/src/room/room.service.ts",
         },
+        { type: "code", label: "승자 결정 통합 테스트", url: pickonConcurrencyTest },
+      ],
+    },
+    {
+      title: "통합 테스트로 발견한 결승 매치 중복 생성",
+      problem: "4강 종료 후 결승 생성 요청 10건을 동시에 실행하자 결승 매치가 10개 생성됐습니다.",
+      cause: "같은 게임방의 동일 라운드와 경기 순번에 대한 중복 저장을 제한하는 DB 제약조건이 없었습니다.",
+      action: "게임방·라운드·경기 순번에 복합 유니크 제약조건을 적용하고 Prisma의 createMany와 skipDuplicates로 중복 저장을 방지했습니다.",
+      resultLabel: "검증",
+      result: "Jest와 테스트 전용 PostgreSQL을 이용해 동시 요청 10건에서 결승 매치가 1개만 생성되고 요청 실패가 없는지 검증하도록 구성했습니다.",
+      // 반복 검증을 마치면 metrics에 실측값을, scopeNote에 반복 횟수와 회당 동시 요청 수를 추가한다.
+      evidenceLinks: [
+        { type: "code", label: "문제 재현 코드", url: "https://github.com/danpung12/worldcup-online/commit/be7c1b4ccead01d930a335182f95d28e789aa6bd" },
+        { type: "code", label: "해결 코드", url: "https://github.com/danpung12/worldcup-online/commit/b1becc66a84c1d652f5aeac5436d09f15f6b7570" },
+        { type: "code", label: "통합 테스트 코드", url: pickonConcurrencyTest },
       ],
     },
   ],

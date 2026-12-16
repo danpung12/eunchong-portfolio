@@ -36,7 +36,8 @@ export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
   const isFeatured = size === "featured";
   const visibleStack = isFeatured ? project.stack : project.stack.slice(0, GRID_STACK_LIMIT);
   const hiddenStack = project.stack.slice(visibleStack.length);
-  const { lead, highlight, tail, caveat } = project.cardEvidence;
+  const evidence = [{ label: "핵심 근거", ...project.cardEvidence }];
+  if (project.secondaryCardEvidence) evidence.push(project.secondaryCardEvidence);
   const icon = projectIcons[project.slug];
 
   return (
@@ -86,16 +87,17 @@ export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
           <dt className="mr-2 inline font-semibold text-[#1F2024]">역할</dt>
           <dd className="inline break-keep text-[#3D3A37]">{project.directScope}</dd>
         </div>
-        <div>
-          <dt className="mr-2 inline font-semibold text-[#1F2024]">핵심 근거</dt>
-          <dd className="inline break-keep text-[#45423E] tabular-nums">
-            {lead}
-            <strong className="mark-highlight">{highlight}</strong>
-            {tail ?? ""}
-          </dd>
-          {/* 수치·결과 옆에는 측정 범위를 반드시 함께 보여 준다 */}
-          <dd className="mt-1 break-keep text-[12.5px] leading-[1.5] text-[#6B6762] tabular-nums">{caveat}</dd>
-        </div>
+        {evidence.map(({ label, lead, highlight, tail, caveat }) => (
+          <div key={label}>
+            <dt className="mr-2 inline font-semibold text-[#1F2024]">{label}</dt>
+            <dd className="inline break-keep text-[#45423E] tabular-nums">
+              {lead}
+              <strong className={isFeatured ? "mark-highlight whitespace-nowrap" : "mark-highlight"}>{highlight}</strong>
+              {tail ?? ""}
+            </dd>
+            <dd className="mt-1 break-keep text-[12.5px] leading-[1.5] text-[#6B6762] tabular-nums">{caveat}</dd>
+          </div>
+        ))}
       </dl>
 
       <p className="mt-4 text-[14px] font-semibold text-[#1F2024] tabular-nums">{project.period}</p>
