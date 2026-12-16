@@ -202,7 +202,7 @@ const withart: Project = {
     highlight: "특허 출원",
     caveat: "출원번호 제10-2025-0146968호 · 웹·Google Play 출시",
   },
-  keyPointLabel: "핵심 성과",
+  keyPointLabel: "특허 출원과 서비스 출시",
   // 기능 설명은 아래 사례·흐름 데이터와 WallSpace 저장소의 지도·검색 화면을 근거로 한다
   features: [
     { title: "지도에서 공간 찾기", body: "작가가 지도와 검색으로 등록된 전시 공간을 찾습니다." },
@@ -413,7 +413,7 @@ const leesns: Project = {
     tail: "에 저장",
     caveat: "TanStack Query로 서버 데이터, Zustand로 화면 상태를 분리",
   },
-  keyPointLabel: "핵심 구현",
+  keyPointLabel: "피드 캐시 설계",
   features: [
     { title: "피드·소셜 활동", body: "공개 글, 이미지 게시, 댓글과 좋아요" },
     { title: "실시간 DM·알림", body: "사용자 간 메시지와 활동 알림" },
