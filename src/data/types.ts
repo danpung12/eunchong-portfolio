@@ -123,6 +123,7 @@ export interface ProjectCase {
   cause?: string;
   action?: string;
   result?: string;
+  resultLabel?: "검증" | "결과";
   steps?: Step[];
   metrics?: Metric[];
   scopeNote?: string;
@@ -162,6 +163,7 @@ export interface Project {
   directScope: string;
   stack: string[];
   cardEvidence: Evidence;
+  secondaryCardEvidence?: Evidence & { label: string };
   keyPointLabel: string;
   features: Step[];
   links: ExternalLink[];
