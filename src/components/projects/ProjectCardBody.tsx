@@ -31,12 +31,12 @@ function ArrowRightIcon() {
   );
 }
 
-// 배지 → 제목 → 한 줄 소개 → 역할 → 핵심 근거(형광펜 + 측정 범위) → 기간 → 기술 칩 → 자세히 보기
+// 배지 → 제목 → 한 줄 소개 → 역할 → 프로젝트별 성과와 구현 → 기간 → 기술 칩 → 자세히 보기
 export function ProjectCardBody({ project, size }: ProjectCardBodyProps) {
   const isFeatured = size === "featured";
   const visibleStack = isFeatured ? project.stack : project.stack.slice(0, GRID_STACK_LIMIT);
   const hiddenStack = project.stack.slice(visibleStack.length);
-  const evidence = [{ label: "핵심 근거", ...project.cardEvidence }];
+  const evidence = [{ ...project.cardEvidence, lead: project.cardEvidence.cardLead ?? project.cardEvidence.lead }];
   if (project.secondaryCardEvidence) evidence.push(project.secondaryCardEvidence);
   const icon = projectIcons[project.slug];
 

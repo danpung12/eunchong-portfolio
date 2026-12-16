@@ -162,7 +162,7 @@ export interface Project {
   period: string;
   directScope: string;
   stack: string[];
-  cardEvidence: Evidence;
+  cardEvidence: Evidence & { label: string; cardLead?: string };
   secondaryCardEvidence?: Evidence & { label: string };
   keyPointLabel: string;
   features: Step[];
