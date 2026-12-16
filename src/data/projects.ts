@@ -16,15 +16,17 @@ const pickon: Project = {
   directScope: "백엔드 설계·개발·배포",
   stack: ["NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Redis", "Next.js", "OpenTelemetry", "Oracle Cloud", "Jest", "Docker"],
   cardEvidence: {
+    label: "성능 개선",
+    cardLead: "DB 연결 풀을 조정해 최대 관측 방 복구 시간 ",
     lead: "최대 관측 방 복구 시간 ",
     highlight: "1,620 → 836ms",
     caveat: "약 48% 감소 · 운영 환경 변경 후 8회 관측, 부하 테스트 아님",
   },
   secondaryCardEvidence: {
-    label: "동시성 검증",
-    lead: "결승 매치 중복 생성을 재현하고 ",
-    highlight: "DB 제약조건으로 해결",
-    caveat: "동시 요청 10건 · Jest, 테스트 전용 PostgreSQL 기준",
+    label: "동시성 문제 해결",
+    lead: "Jest 통합 테스트로 결승 매치 중복 생성 문제를 발견하고 ",
+    highlight: "DB 복합 유니크 제약조건으로 해결",
+    caveat: "동시 요청 10건 · 테스트 전용 PostgreSQL 기준",
   },
   keyPointLabel: "핵심 성과",
   features: [
@@ -195,6 +197,7 @@ const withart: Project = {
   directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~ 2026.12)",
   stack: ["NestJS", "Prisma", "PostgreSQL", "Toss Payments"],
   cardEvidence: {
+    label: "특허 출원과 서비스 출시",
     lead: "유휴 벽면 공간 전시 매칭 시스템 ",
     highlight: "특허 출원",
     caveat: "출원번호 제10-2025-0146968호 · 웹·Google Play 출시",
@@ -404,6 +407,7 @@ const leesns: Project = {
   directScope: "백엔드 개발과 배포, 초기 프론트엔드의 피드 캐시·팝업·보호 경로 구현",
   stack: ["NestJS", "Prisma", "Passport", "Cloudflare R2", "Next.js", "TanStack Query", "Zustand"],
   cardEvidence: {
+    label: "피드 캐시 설계",
     lead: "목록은 ID와 커서만 보관하고 본문은 ",
     highlight: "게시글 ID 단위 캐시",
     tail: "에 저장",
