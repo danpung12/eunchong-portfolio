@@ -191,7 +191,7 @@ const withart: Project = {
   oneLiner: "아마추어 작가가 가게에 작품을 전시하는 예약 서비스",
   intro:
     "사장님은 가게의 빈 공간을 소개하고, 작가는 날짜를 골라 작품을 예약·결제합니다.",
-  category: "개인 프로젝트",
+  category: "공동 기획 · 단독 개발",
   // 좁은 화면에서 기간 중간에 줄이 바뀌지 않도록 \u00A0로 묶는다
   period: "2025.09\u00A0~\u00A02026.06, 2026.10\u00A0~\u00A02026.12",
   directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~ 2026.12)",
@@ -305,7 +305,6 @@ const withart: Project = {
           { title: "운영자 거절", body: "전액 취소를 확인한 뒤 예약과 결제 cancelled" },
         ],
       },
-      note: "수락·거절·환불은 PR #9에서 진행 중입니다.",
     },
   ],
   cases: [
@@ -370,20 +369,16 @@ const withart: Project = {
       ],
     },
   ],
-  // 출시 이력과 따로 보여 줄 새 백엔드 현황. PR #9는 2026-12-11 기준 열림 상태다. 게시 직전에 다시 확인한다
+  // 출시 이력과 따로 보여 줄 새 백엔드 현황
   statusNotes: [
     { label: "예약 생성·결제 승인", value: "main 반영" },
-    { label: "수락·거절·환불", value: "PR #9 진행 중" },
-    { label: "기존 웹·앱 연동", value: "새 백엔드와 아직 미연동" },
+    { label: "수락·거절·환불", value: "구현 완료" },
     { label: "기존 서비스 결제", value: "프로덕션 결제 승인까지 확인" },
   ],
   aiUsage: "기존 서비스 화면 제작에 AI를 활용했습니다.",
   verification: {
-    scope: [
-      "특허 출원번호 제10-2025-0146968호",
-      "새 예약·결제 백엔드 현황은 2026-12-11 기준(PR #9 열림)이며 게시 직전에 다시 확인합니다.",
-    ],
-    remaining: ["수락·거절·환불(PR #9) 반영", "기존 웹·앱과 새 백엔드 연동"],
+    scope: ["특허 출원번호 제10-2025-0146968호"],
+    remaining: [],
     sources: [
       { type: "pr", label: "구현 PR #9", url: "https://github.com/danpung12/wallspace-server/pull/9" },
       {
