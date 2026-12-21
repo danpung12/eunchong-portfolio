@@ -194,7 +194,7 @@ const withart: Project = {
   category: "공동 기획 · 단독 개발",
   // 좁은 화면에서 기간 중간에 줄이 바뀌지 않도록 \u00A0로 묶는다
   period: "2025.09\u00A0~\u00A02026.06, 2026.10\u00A0~\u00A02026.12",
-  directScope: "서비스 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~ 2026.12)",
+  directScope: "서비스 공동 기획·출시, NestJS 예약·결제 백엔드(2026.10 ~ 2026.12)",
   stack: ["NestJS", "Prisma", "PostgreSQL", "Toss Payments"],
   cardEvidence: {
     label: "특허 출원과 서비스 출시",
